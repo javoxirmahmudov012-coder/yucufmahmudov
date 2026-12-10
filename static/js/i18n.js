@@ -1,455 +1,694 @@
-/* =============================================
-   i18n.js — 3 Til va Dark/Light Tema Tizimi
-   UZ | RU | EN  +  Dark ↔ Light
-   ============================================= */
+/* UZ / RU / EN tarjimalar.
+   data-i18n="kalit"          -> innerHTML
+   data-i18n-ph="kalit"       -> placeholder
+   data-i18n-aria="kalit"     -> aria-label
+   data-i18n-alt="kalit"      -> alt
+   <body data-title-key="kalit"> -> document.title */
+(function () {
+  "use strict";
 
-const translations = {
-  uz: {
-    /* NAV */
-    'nav.about':    "Men Haqimda",
-    'nav.projects': "Keyslar",
-    'nav.work':     "Tajriba",
-    'nav.skills':   "Ko'nikmalar",
-    'nav.contact':  "Bog'lanish",
+  var DICT = {
+    uz: {
+      "title.index": "Mahmudov Muhammadyusuf — Marketolog, AI va sotuv boʻyicha ekspert",
+      "title.highway": "HighWay keysi — sotuv boʻlimi noldan | Mahmudov Muhammadyusuf",
+      "title.nurinvest": "Nurinvest keysi — yirik investorlar portfeli | Mahmudov Muhammadyusuf",
+      "title.cv": "CV — Mahmudov Muhammadyusuf",
 
-    /* HERO */
-    'home.badge':       "Yangi B2B Loyihalar uchun Ochiq",
-    'home.greeting':    "Salom, men",
-    'home.btn1':        "Loyiha haqida gaplashish",
-    'home.btn2':        "Keyslar",
-    'home.btn_cv':      "CV Yuklab Olish (PDF)",
-    'home.profession1': "B2B Sotuv Menejeri",
-    'home.profession2': "Tizimlashtirish & AmoCRM",
-    'home.prof.label':  "Professional",
-    'proj.details':     "Batafsil Case Study",
+      "a11y.skip": "Asosiy qismga oʻtish",
+      "a11y.theme": "Yorugʻ yoki qorongʻi rejim",
+      "a11y.menu": "Menyu",
+      "a11y.lang": "Tilni tanlash",
 
-    /* STATS */
-    'stat.invest.label':   "Jalb qilingan investitsiya (Nurinvest)",
-    'stat.contracts.num':  "40 / oy",
-    'stat.investors.label':"Yirik investorlar portfeli (Nurinvest)",
-    'stat.revenue.label':  "Oylik savdo aylanmasi (HighWay)",
-    'stat.contracts.label':"Chet elda ta'lim shartnomalari (HighWay)",
-    'stat.kpi.label':      "0 dan tizimli AmoCRM & Voronka",
-    'stat.speed.num':      "2x Tezlik",
-    'stat.speed.label':    "Prompt Engineering & AI Integratsiyasi",
+      "nav.about": "Haqimda",
+      "nav.services": "Yoʻnalishlar",
+      "nav.work": "Tajriba",
+      "nav.projects": "Keyslar",
+      "nav.contact": "Bogʻlanish",
+      "nav.cv": "CV",
 
-    /* ABOUT */
-    'about.title.span': "Natijadorlik",
-    'about.title.rest': "Va Tizimli Yondashuv",
-    'about.desc': `Ismim Muhammadyusuf. So'nggi yillarda B2B savdo bo'limlarini tartibga solish, AmoCRM orqali voronkani shaffof qilish va jamoalarni boshqarish ustida ishlayapman.<br><br><b>Nurinvest</b> kompaniyasida 30 nafar yirik investor bilan ishlab, <b>$250,000+</b> sarmoya jalb qilishda qatnashdim. <b>HighWay</b> kompaniyasida esa sotuv tizimini <b>0 dan yo'lga qo'yib</b>, oylik shartnomalar sonini <b>40 taga</b> va <b>$40,000+</b> oylik aylanmaga yetkazishga muvaffaq bo'ldik.<br><br>Men har doim avval aniq tizim va qoidalarni o'rnatish, keyin esa uning asosida natijani oshirish tarafdoriman. Bo'sh vaqtimda sun'iy intellekt vositalarini (<b>Prompt Engineering</b>) o'rganib, ularni kundalik savdo amaliyotiga qanday tatbiq qilish ustida tajribalar o'tkazaman.`,
-    'about.copy.title': "Raqamni nusxalash",
+      "name": "Mahmudov Muhammadyusuf",
+      "role": "Marketolog · AI · Sotuv boʻyicha ekspert",
+      "city": "Toshkent",
 
-    /* PROJECTS */
-    'projects.title.prefix': "Mening Muvaffaqiyatli",
-    'projects.title.span':   "Keyslarim",
+      "hero.chip": "MetaSell’da marketing rahbari",
+      "hero.title": "<span class=\"line\">Marketolog&nbsp;<span class=\"sep\">·</span>&nbsp;AI</span><span class=\"line\">Sotuv boʻyicha ekspert</span>",
+      "hero.lead": "Bizneslarga lid oqimi, sotuv tizimi va AI’ni bitta zanjirga bogʻlashda yordam beraman: reklamadan kelgan murojaat yoʻqolmasin, sotuvchi esa uni aniq qoidalar bilan bitimgacha olib borsin.",
+      "hero.cta": "Bogʻlanish",
+      "hero.cases": "Keyslar",
+      "hero.cv": "CV",
+      "hero.photoAlt": "Mahmudov Muhammadyusuf surati",
+      "hero.now": "Hozir",
+      "hero.nowRole": "MetaSell — marketing rahbari",
+      "phone.label": "Telefon",
 
-    'proj1.title':    "Nurinvest: <br />$250,000+ Investitsiya",
-    'proj1.subtitle': "B2B Investitsiya Konsaltingi",
-    'proj1.desc':     "30 nafar yirik investor jalb qilinib, kompaniyaga jami $250,000+ to'g'ridan-to'g'ri investitsiya kirimi ta'minlandi.",
+      "stat.invest": "toʻgʻridan-toʻgʻri investitsiya jalb qilindi",
+      "stat.investors": "yirik investor portfeli",
+      "stat.deals": "xalqaro shartnoma oyiga",
+      "stat.revenue": "oylik savdo aylanmasi",
 
-    'proj2.title':    "HighWay: 0 dan Tizim,<br>Oyiga 40 ta Shartnoma",
-    'proj2.subtitle': "Chet Elda Ta'lim Konsaltingi",
-    'proj2.desc':     "Sotuv bo'limi 0 dan to'liq tizimlashtirilib, oyiga 40 ta xalqaro shartnoma va $40,000+ oylik savdo aylanmasiga erishildi.",
+      "now.eyebrow": "Hozirgi faoliyat",
+      "now.title": "MetaSell’da marketingni <span class=\"soft\">tizim sifatida quraman.</span>",
+      "now.text": "MetaSell — oʻzbek bizneslari uchun AI CRM. 2026-yil noyabridan marketing rahbariman: reklamadan sotuv boʻlimigacha boʻlgan yoʻlni bir butun holda koʻrib ishlayman.",
+      "now.company": "Oʻzbek bizneslari uchun AI CRM",
+      "now.role": "Marketing rahbari",
+      "now.period": "Noyabr 2026 — hozir",
+      "now.li1": "Marketing strategiyasi",
+      "now.li2": "Target reklama (Meta Ads)",
+      "now.li3": "Kontent va brend yuzi",
+      "now.li4": "Sotuv boʻlimi bilan lid sifati ustida ishlash",
+      "now.badge": "Hozirgi ish",
 
-    /* WORK */
-    'work.title.span': "Mening Ish",
-    'work.title.rest': "Tajribam & Ta'lim",
-    'work.tab.exp':    "Tajriba",
-    'work.tab.edu':    "Ta'lim & Kurslar",
+      "services.eyebrow": "Yoʻnalishlar",
+      "services.title": "Uch yoʻnalish, <span class=\"soft\">bitta zanjir.</span>",
+      "services.lead": "Marketing, sotuv va AI alohida ishlasa, lidlar yoʻlda yoʻqoladi. Men ularni bir-biriga ulayman.",
+      "s1.title": "Marketing va target",
+      "s1.text": "Lid oqimini yoʻlga qoʻyish: Meta Ads’da target reklama, kontent va shaxsiy brend. Maqsad — shunchaki koʻp emas, sifatli murojaat.",
+      "s1.t1": "Meta Ads",
+      "s1.t2": "Kontent",
+      "s1.t3": "Shaxsiy brend",
+      "s2.title": "Sotuv tizimi",
+      "s2.text": "Voronka, CRM, skript va KPI: har bir lid qaysi bosqichda ekani koʻrinadi, sotuvchi nima deyishini biladi. Sotuvchilarni noldan oʻqitaman.",
+      "s2.t1": "Voronka",
+      "s2.t2": "amoCRM",
+      "s2.t3": "SPIN",
+      "s2.t4": "KPI",
+      "s3.title": "AI sotuv va marketingda",
+      "s3.text": "Prompt engineering, AI yordamchilar va takroriy ishlarni avtomatlashtirish — nazariya uchun emas, kundalik amaliyot uchun.",
+      "s3.t1": "Prompt engineering",
+      "s3.t2": "AI yordamchilar",
+      "s3.t3": "Avtomatlashtirish",
 
-    'work.highway.title':  "B2B Sotuv Menejeri",
-    'work.highway.sub':    "HighWay (Chet elda ta'lim konsaltingi)",
-    'work.highway.time':   "Mart 2026 —<br>Iyul 2026",
-    'work.highway.desc':   "Chet elga o'qishga jo'natish konsalting kompaniyasida sotuv bo'limini 0 dan butunlay o'zim tizimlashtirganman. Sotuvchilarni noldan o'qitish va ilg'or sotuv texnikalari bo'yicha to'liq strategiyalar joriy etilib, oyiga 40 ta muvaffaqiyatli xalqaro shartnoma va $40,000+ oylik savdo aylanmasiga erishildi.",
+      "work.eyebrow": "Tajriba",
+      "work.title": "Ish tajribasi",
+      "hw.desc": "Chet elda taʼlim konsaltingi",
+      "hw.role": "B2B sotuv menejeri",
+      "hw.period": "Mart 2026 — Iyul 2026 · 5 oy",
+      "hw.p1": "Sotuv boʻlimi noldan tizimlashtirildi",
+      "hw.p2": "AmoCRM’da voronka, SPIN skriptlar va kunlik KPI joriy qilindi",
+      "hw.p3": "Sotuvchilar noldan oʻqitildi",
+      "hw.p4": "Lidlarni qayta ishlash tezligi 3 barobar oshdi",
+      "hw.k1": "40 shartnoma / oy",
+      "hw.k2": "$40,000+ oylik aylanma",
+      "hw.k3": "3x tezroq",
+      "nu.desc": "Investitsiya konsaltingi",
+      "nu.role": "B2B sotuv menejeri va investitsion maslahatchi",
+      "nu.period": "Fevral 2025 — Dekabr 2025 · 10 oy",
+      "nu.p1": "30 nafar yirik investordan iborat portfel bilan ishlandi",
+      "nu.p2": "$250,000+ toʻgʻridan-toʻgʻri investitsiya jalb qilindi",
+      "nu.p3": "Har bir investor uchun individual reja va daromadlilik boʻyicha shaffof taqdimot",
+      "nu.p4": "AmoCRM orqali bitim bosqichlari nazorati",
+      "nu.k1": "$250,000+ investitsiya",
+      "nu.k2": "30 investor",
+      "nu.k3": "Yuqori chekli bitimlar",
 
-    'work.nurinvest.title': "B2B Sotuv Menejeri & Konsultant",
-    'work.nurinvest.sub':   "Nurinvest (Investment Consultant)",
-    'work.nurinvest.time':  "Fevral 2025 —<br>Dekabr 2025",
-    'work.nurinvest.desc':  "Mijozlarga investitsiya produktlari bo'yicha professional maslahatlar va muzokaralar olib borish. 10 oy davomida 30 nafar yirik investor jalb qilinib, kompaniyaga jami $250,000+ to'g'ridan-to'g'ri investitsiya kirimi ta'minlandi.",
+      "projects.eyebrow": "Keyslar",
+      "projects.title": "Natijaga qanday kelingan — <span class=\"soft\">bosqichma-bosqich.</span>",
+      "case.read": "Keysni oʻqish",
+      "case.hw.tag": "Chet elda taʼlim · B2B",
+      "case.hw.title": "HighWay: sotuv boʻlimi noldan",
+      "case.hw.text": "Lidlar oʻz vaqtida ishlanmas, voronka kuzatilmas edi. 5 oyda tizim qurildi.",
+      "case.nu.tag": "Investitsiya konsaltingi · B2B",
+      "case.nu.title": "Nurinvest: yirik investorlar portfeli",
+      "case.nu.text": "10 oy davomida yirik investorlar bilan ishlash va har bir bitimni bosqichma-bosqich nazorat qilish.",
+      "unit.deals": "shartnoma oyiga",
+      "unit.revenue": "oylik aylanma",
+      "unit.invest": "investitsiya jalb qilindi",
+      "unit.investors": "yirik investor",
+      "unit.speed": "lidlarni qayta ishlash tezligi",
+      "unit.months": "oy",
+      "unit.highticket": "yuqori chekli bitimlar",
 
-    'edu.najot.title': "Prompt Engineering (Sun'iy Intellekt)",
-    'edu.najot.sub':   "Najot Ta'lim Markazi (Samandar Sultonov)",
-    'edu.najot.desc':  "Zamonaviy sun'iy intellekt vositalari (LLM, ChatGPT, Claude) yordamida savdo jarayonlari, voronkalar, mijozlar bilan muloqot skriptlari va avtomatizatsiyani chuqur o'rganish.",
+      "skills.eyebrow": "Yondashuv",
+      "skills.title": "Qarash, taʼlim <span class=\"soft\">va koʻnikmalar.</span>",
+      "quote": "Avval aniq tizim va qoidalar, <span class=\"accent\">keyin natija.</span> AI’ni nazariya emas, kundalik sotuv va marketing amaliyotiga olib kiraman.",
+      "edu.title": "Taʼlim",
+      "edu1.name": "Guliston davlat universiteti",
+      "edu1.meta": "Bakalavr · 2020–2024",
+      "edu2.name": "Sotuvni tizimlashtirish",
+      "edu2.meta": "Ibrohim Gulyamov · 2025",
+      "edu3.name": "Sotuv texnikasi va psixologiyasi (SPIN)",
+      "edu3.meta": "M-Factor, Islombek Ibragimov · 2025",
+      "edu4.name": "Prompt Engineering",
+      "edu4.meta": "Najot Taʼlim · 2026",
+      "sk.title": "Koʻnikmalar",
+      "sk1": "Target reklama (Meta Ads)",
+      "sk2": "Kontent marketing",
+      "sk3": "Shaxsiy brend",
+      "sk4": "Sotuv voronkasi",
+      "sk5": "amoCRM",
+      "sk6": "SPIN",
+      "sk7": "KPI va jamoa boshqaruvi",
+      "sk8": "Yuqori chekli B2B muzokaralar",
+      "sk9": "Prompt engineering",
+      "sk10": "ChatGPT / Claude",
+      "sk11": "Google Sheets analitika",
+      "langs.title": "Tillar",
+      "lang.uz": "Oʻzbek",
+      "lang.uzLevel": "ona tili",
+      "lang.ru": "Rus",
+      "lang.ruLevel": "B1",
 
-    'edu.mfactor.title': "Sotuv Texnikalari va Psixologiyasi",
-    'edu.mfactor.sub':   "M-Factor (Islombek Ibragimov)",
-    'edu.mfactor.desc':  "SPIN savdo texnikalari, e'tirozlar bilan ishlash, mijozning yashirin ehtiyojlarini aniqlash va yuqori chekli bitimlarni muvaffaqiyatli yopish san'ati.",
+      "contact.eyebrow": "Bogʻlanish",
+      "contact.title": "Vazifangiz haqida <span class=\"soft\">qisqacha yozing.</span>",
+      "contact.lead": "Telegram — eng tez yoʻl. Formani toʻldirsangiz ham javob beraman.",
+      "contact.write": "Yozish",
+      "contact.call": "Qoʻngʻiroq qilish",
+      "form.name": "Ismingiz",
+      "form.contact": "Telegram yoki telefon",
+      "form.service": "Yoʻnalish",
+      "form.opt0": "Tanlang",
+      "form.opt1": "Marketing / target",
+      "form.opt2": "Sotuv tizimi",
+      "form.opt3": "AI integratsiya",
+      "form.opt4": "Boshqa",
+      "form.message": "Xabar",
+      "ph.name": "Ismingiz",
+      "ph.contact": "@username yoki +998 …",
+      "ph.message": "Vazifa yoki savolingizni qisqacha yozing",
+      "form.submit": "Yuborish",
+      "form.sending": "Yuborilmoqda…",
+      "form.note": "Maʼlumotlaringiz faqat javob berish uchun ishlatiladi.",
+      "form.err": "Iltimos, ism, aloqa va xabarni toʻldiring.",
+      "form.okTitle": "Rahmat, xabaringiz qabul qilindi",
+      "form.okText": "Tez orada siz bilan bogʻlanaman.",
+      "form.tgTitle": "Xabaringiz tayyor",
+      "form.tgText": "Telegram yangi oynada ochildi — xabarni oʻsha yerda yuboring. Ochilmagan boʻlsa:",
+      "form.tgLink": "Telegramda yuborish",
+      "form.tgIntro": "Assalomu alaykum! Saytdan xabar.",
 
-    'edu.ibrahim.title': "Sotuvni Tizimlashtirish",
-    'edu.ibrahim.sub':   "Ibrohim Gulyamov",
-    'edu.ibrahim.desc':  "Kompaniyada barqaror sotuv bo'limi tizimini qurish, KPI mexanizmlari, menejerlarni nazorat qilish va savdo aylanmasini rejali oshirish.",
+      "footer.rights": "Barcha huquqlar himoyalangan.",
 
-    'edu.uni.title': "Bakalavr",
-    'edu.uni.sub':   "Guliston Davlat Universiteti",
-    'edu.uni.time':  "2020 — 2024",
-    'edu.uni.desc':  "Oliy ma'lumot (Bakalavriat darajasi), intizom, liderlik va jamoani boshqarish ko'nikmalarini shakllantirish.",
+      "case.back": "Barcha keyslar",
+      "case.problem": "Muammo",
+      "case.solution": "Yechim",
+      "case.result": "Natija",
+      "case.cta": "Shunga oʻxshash vazifa bormi? Keling, gaplashamiz.",
+      "case.all": "Barcha keyslar",
+      "hw.lead": "Chet elda taʼlim konsaltingi kompaniyasida sotuv boʻlimini noldan tizimlashtirish.",
+      "hw.probTitle": "Lidlar yoʻqolardi",
+      "hw.prob1": "Lidlar oʻz vaqtida ishlanmas edi",
+      "hw.prob2": "Sotuvchilar eʼtirozlarga noaniq javob berar edi",
+      "hw.prob3": "Voronka kuzatilmas edi",
+      "hw.solTitle": "Tizim va qoidalar",
+      "hw.sol1": "AmoCRM’da voronka qurildi",
+      "hw.sol2": "SPIN asosida skriptlar yozildi",
+      "hw.sol3": "Kunlik KPI joriy qilindi",
+      "hw.sol4": "Sotuvchilar noldan oʻqitildi",
+      "hw.resTitle": "Barqaror oqim",
+      "hw.res1": "Oyiga 40 ta xalqaro shartnoma",
+      "hw.res2": "$40,000+ oylik savdo aylanmasi",
+      "hw.res3": "Lidlarni qayta ishlash tezligi 3 barobar oshdi",
+      "nu.lead": "Investitsiya konsaltingida yirik investorlar bilan yuqori chekli bitimlar.",
+      "nu.probTitle": "Katta summa — katta masʼuliyat",
+      "nu.probText": "Yirik investor uchun har bir qaror katta summaga bogʻliq: u daromadlilikni aniq koʻrishi, savollariga ochiq javob olishi kerak, bitim bosqichlari esa nazoratda boʻlishi lozim edi.",
+      "nu.solTitle": "Shaffoflik va individual yondashuv",
+      "nu.sol1": "Portfel segmentatsiyasi",
+      "nu.sol2": "Daromadlilik boʻyicha shaffof taqdimotlar",
+      "nu.sol3": "Eʼtirozlar bilan ishlash",
+      "nu.sol4": "Har bir investor uchun individual reja",
+      "nu.sol5": "AmoCRM orqali bosqich nazorati",
+      "nu.resTitle": "Ishonchga qurilgan portfel",
+      "nu.res1": "30 nafar yirik investor portfeli",
+      "nu.res2": "$250,000+ toʻgʻridan-toʻgʻri investitsiya jalb qilindi",
+      "nu.res3": "10 oy davomida yuqori chekli B2B bitimlar",
 
-    /* SKILLS */
-    'skills.title.prefix': "Mening",
-    'skills.title.span':   "Ko'nikmalarim",
-    'skills.s1.title': "Sotuv va Menejment",
-    'skills.s1.desc':  "AmoCRM orqali savdo jarayonlarini to'liq tizimlashtirish, yuqori chekli B2B va investitsiya bitimlarini yopish, jamoani boshqarish va KPI nazorati.",
-    'skills.s1.sub':   "Asosiy Ko'nikmalar",
-    'skills.s2.title': "AI & Zamonaviy Asboblar",
-    'skills.s2.desc':  "Zamonaviy sun'iy intellekt va analitika vositalari orqali sotuv jarayonlarini tezlashtirish va aniq hisobotlarni yuritish.",
-    'skills.s2.sub':   "Texnologik Vositalar",
+      "cv.save": "PDF saqlash",
+      "cv.back": "Saytga qaytish",
+      "cv.summary": "Qisqacha",
+      "cv.exp": "Ish tajribasi",
+      "cv.contacts": "Aloqa"
+    },
 
-    /* CONTACT */
-    'contact.title':     "Bog'lanish",
-    'contact.desc':      "Savol yoki taklifingiz bo'lsa, bemalol xabar qoldiring.",
-    'contact.copybtn':   "Telefonni Nusxalash",
-    'contact.phone.title':    "Telefon",
-    'contact.telegram.title': "Telegram",
-    'contact.email.title':    "Email",
-    'contact.location.title': "Manzil",
-    'contact.location.val':   "Toshkent, O'zbekiston",
-    'contact.social.title':   "Ijtimoiy Tarmoqlar",
-    'contact.quick.title':    "Tezkor Muloqot",
-    'contact.call.link':      "Qo'ng'iroq Qilish (50-053-48-12)",
-    'contact.email.link':     "Elektron Pochta",
+    ru: {
+      "title.index": "Махмудов Мухаммадюсуф — маркетолог, эксперт по AI и продажам",
+      "title.highway": "Кейс HighWay — отдел продаж с нуля | Махмудов Мухаммадюсуф",
+      "title.nurinvest": "Кейс Nurinvest — портфель крупных инвесторов | Махмудов Мухаммадюсуф",
+      "title.cv": "Резюме — Махмудов Мухаммадюсуф",
 
-    'form.title':    "Xabar Qoldirish",
-    'form.desc':     "Ma'lumotlaringizni qoldiring, imkon qadar tezroq javob beraman.",
-    'form.name.lbl': "Ismingiz *",
-    'form.name.ph':  "Ismingizni kiriting",
-    'form.contact.lbl': "Telegram yoki Telefon *",
-    'form.contact.ph':  "+998 50 053-48-12 yoki @username",
-    'form.service.lbl': "Qiziqtirayotgan Yo'nalish",
-    'form.opt1': "Sotuv bo'limini tizimlashtirish",
-    'form.opt2': "AmoCRM sozlash va integratsiya",
-    'form.opt3': "Investitsiya jalb qilish ($10K+ cheklar)",
-    'form.opt4': "B2B muzokaralar va yirik bitimlar",
-    'form.opt5': "Prompt Engineering va AI savdoda",
-    'form.opt6': "Boshqa hamkorlik",
-    'form.msg.lbl': "Xabar *",
-    'form.msg.ph':  "Xabaringizni yozing...",
-    'form.submit':  "Xabarni Yuborish",
+      "a11y.skip": "Перейти к содержанию",
+      "a11y.theme": "Светлая или тёмная тема",
+      "a11y.menu": "Меню",
+      "a11y.lang": "Выбор языка",
 
-    /* FOOTER */
-    'footer.copy': "All Rights Reserved By",
+      "nav.about": "Обо мне",
+      "nav.services": "Направления",
+      "nav.work": "Опыт",
+      "nav.projects": "Кейсы",
+      "nav.contact": "Контакты",
+      "nav.cv": "Резюме",
 
-    /* TOAST */
-    'toast.copied': "Telefon raqami nusxalandi! 📋",
-  },
+      "name": "Махмудов Мухаммадюсуф",
+      "role": "Маркетолог · AI · Эксперт по продажам",
+      "city": "Ташкент",
 
-  ru: {
-    'nav.about':    "Обо Мне",
-    'nav.projects': "Кейсы",
-    'nav.work':     "Опыт",
-    'nav.skills':   "Навыки",
-    'nav.contact':  "Контакт",
+      "hero.chip": "Руководитель маркетинга в MetaSell",
+      "hero.title": "<span class=\"line\">Маркетолог&nbsp;<span class=\"sep\">·</span>&nbsp;AI</span><span class=\"line\">Эксперт по продажам</span>",
+      "hero.lead": "Помогаю бизнесу связать поток лидов, систему продаж и AI в одну цепочку: чтобы заявка с рекламы не терялась, а продавец доводил её до сделки по понятным правилам.",
+      "hero.cta": "Связаться",
+      "hero.cases": "Кейсы",
+      "hero.cv": "Резюме",
+      "hero.photoAlt": "Фото Мухаммадюсуфа Махмудова",
+      "hero.now": "Сейчас",
+      "hero.nowRole": "MetaSell — руководитель маркетинга",
+      "phone.label": "Телефон",
 
-    'home.badge':       "Открыт к B2B продажам & проектам",
-    'home.greeting':    "Привет, я",
-    'home.btn1':        "Обсудить проект",
-    'home.btn2':        "Кейсы",
-    'home.btn_cv':      "Скачать резюме (PDF)",
-    'home.profession1': "B2B Менеджер по продажам",
-    'home.profession2': "Систематизация & AmoCRM",
-    'home.prof.label':  "Профессионал",
-    'proj.details':     "Подробнее Case Study",
+      "stat.invest": "прямых инвестиций привлечено",
+      "stat.investors": "крупных инвесторов в портфеле",
+      "stat.deals": "международных договоров в месяц",
+      "stat.revenue": "ежемесячный оборот продаж",
 
-    'stat.invest.label':    "Привлечённые инвестиции (Nurinvest)",
-    'stat.contracts.num':   "40 / мес",
-    'stat.investors.label': "Портфель крупных инвесторов (Nurinvest)",
-    'stat.revenue.label':   "Ежемесячный оборот продаж (HighWay)",
-    'stat.contracts.label': "Договоры зарубежного образования (HighWay)",
-    'stat.kpi.label':       "AmoCRM & Воронка с нуля",
-    'stat.speed.num':       "2x Скорость",
-    'stat.speed.label':     "Prompt Engineering & AI Интеграция",
+      "now.eyebrow": "Чем занимаюсь сейчас",
+      "now.title": "Строю маркетинг в MetaSell <span class=\"soft\">как систему.</span>",
+      "now.text": "MetaSell — AI CRM для бизнеса Узбекистана. С ноября 2026 года руковожу маркетингом и смотрю на путь клиента целиком — от рекламы до отдела продаж.",
+      "now.company": "AI CRM для бизнеса Узбекистана",
+      "now.role": "Руководитель маркетинга",
+      "now.period": "Ноябрь 2026 — н. в.",
+      "now.li1": "Маркетинговая стратегия",
+      "now.li2": "Таргетированная реклама (Meta Ads)",
+      "now.li3": "Контент и лицо бренда",
+      "now.li4": "Работа над качеством лидов вместе с отделом продаж",
+      "now.badge": "Текущее место работы",
 
-    'about.title.span': "Результативность",
-    'about.title.rest': "И Системный Подход",
-    'about.desc': `Меня зовут Мухаммадюсуф. Моя основная деятельность сосредоточена на структурировании B2B продаж и автоматизации процессов через AmoCRM.<br><br>В компании <b>Nurinvest</b> обеспечил привлечение <b>$250,000+</b> прямых инвестиций (30 инвесторов). В проекте <b>HighWay</b> с нуля выстроил систему продаж, доведя объем до <b>40 успешных контрактов в месяц</b> и оборота <b>$40,000+</b>.<br><br>В работе придерживаюсь принципа «сначала понятная система и правила, затем масштабирование». Постоянно развиваюсь в сфере <b>Prompt Engineering</b>, внедряя возможности современных языковых моделей в реальные сценарии продаж.`,
-    'about.copy.title': "Скопировать номер",
+      "services.eyebrow": "Направления",
+      "services.title": "Три направления, <span class=\"soft\">одна цепочка.</span>",
+      "services.lead": "Когда маркетинг, продажи и AI работают по отдельности, лиды теряются по дороге. Я связываю их между собой.",
+      "s1.title": "Маркетинг и таргет",
+      "s1.text": "Настраиваю поток лидов: таргетированная реклама в Meta Ads, контент и личный бренд. Цель — не просто много, а качественные обращения.",
+      "s1.t1": "Meta Ads",
+      "s1.t2": "Контент",
+      "s1.t3": "Личный бренд",
+      "s2.title": "Система продаж",
+      "s2.text": "Воронка, CRM, скрипты и KPI: видно, на каком этапе каждый лид, а продавец знает, что говорить. Обучаю продавцов с нуля.",
+      "s2.t1": "Воронка",
+      "s2.t2": "amoCRM",
+      "s2.t3": "SPIN",
+      "s2.t4": "KPI",
+      "s3.title": "AI в продажах и маркетинге",
+      "s3.text": "Промпт-инжиниринг, AI-ассистенты и автоматизация рутинных задач — не ради теории, а для ежедневной практики.",
+      "s3.t1": "Промпт-инжиниринг",
+      "s3.t2": "AI-ассистенты",
+      "s3.t3": "Автоматизация",
 
-    'projects.title.prefix': "Мои Успешные",
-    'projects.title.span':   "Кейсы",
+      "work.eyebrow": "Опыт",
+      "work.title": "Опыт работы",
+      "hw.desc": "Консалтинг по образованию за рубежом",
+      "hw.role": "Менеджер по B2B-продажам",
+      "hw.period": "Март 2026 — июль 2026 · 5 мес.",
+      "hw.p1": "Отдел продаж выстроен с нуля",
+      "hw.p2": "Внедрены воронка в AmoCRM, SPIN-скрипты и ежедневные KPI",
+      "hw.p3": "Продавцы обучены с нуля",
+      "hw.p4": "Скорость обработки лидов выросла в 3 раза",
+      "hw.k1": "40 договоров / мес.",
+      "hw.k2": "$40,000+ оборот в месяц",
+      "hw.k3": "в 3 раза быстрее",
+      "nu.desc": "Инвестиционный консалтинг",
+      "nu.role": "Менеджер по B2B-продажам и инвестиционный консультант",
+      "nu.period": "Февраль 2025 — декабрь 2025 · 10 мес.",
+      "nu.p1": "Работа с портфелем из 30 крупных инвесторов",
+      "nu.p2": "Привлечено $250,000+ прямых инвестиций",
+      "nu.p3": "Индивидуальный план и прозрачная презентация доходности для каждого инвестора",
+      "nu.p4": "Контроль этапов сделок в AmoCRM",
+      "nu.k1": "$250,000+ инвестиций",
+      "nu.k2": "30 инвесторов",
+      "nu.k3": "Сделки с высоким чеком",
 
-    'proj1.title':    "Nurinvest: <br />$250,000+ Инвестиций",
-    'proj1.subtitle': "B2B Инвестиционный Консалтинг",
-    'proj1.desc':     "Привлечено 30 крупных инвесторов, компании обеспечено $250,000+ прямого инвестиционного капитала.",
+      "projects.eyebrow": "Кейсы",
+      "projects.title": "Как пришли к результату — <span class=\"soft\">по шагам.</span>",
+      "case.read": "Читать кейс",
+      "case.hw.tag": "Образование за рубежом · B2B",
+      "case.hw.title": "HighWay: отдел продаж с нуля",
+      "case.hw.text": "Лиды не обрабатывались вовремя, воронку никто не отслеживал. За 5 месяцев выстроена система.",
+      "case.nu.tag": "Инвестиционный консалтинг · B2B",
+      "case.nu.title": "Nurinvest: портфель крупных инвесторов",
+      "case.nu.text": "10 месяцев работы с крупными инвесторами и поэтапный контроль каждой сделки.",
+      "unit.deals": "договоров в месяц",
+      "unit.revenue": "оборот в месяц",
+      "unit.invest": "инвестиций привлечено",
+      "unit.investors": "крупных инвесторов",
+      "unit.speed": "скорость обработки лидов",
+      "unit.months": "мес.",
+      "unit.highticket": "сделки с высоким чеком",
 
-    'proj2.title':    "HighWay: Система с нуля,<br>40 договоров в месяц",
-    'proj2.subtitle': "Консалтинг Зарубежного Образования",
-    'proj2.desc':     "Отдел продаж выстроен с нуля. Достигнуто 40 успешных договоров в месяц с ежемесячным оборотом $40,000+.",
+      "skills.eyebrow": "Подход",
+      "skills.title": "Взгляд, образование <span class=\"soft\">и навыки.</span>",
+      "quote": "Сначала понятная система и правила, <span class=\"accent\">потом результат.</span> Внедряю AI не в теорию, а в ежедневную практику продаж и маркетинга.",
+      "edu.title": "Образование",
+      "edu1.name": "Гулистанский государственный университет",
+      "edu1.meta": "Бакалавр · 2020–2024",
+      "edu2.name": "Систематизация продаж",
+      "edu2.meta": "Иброхим Гулямов · 2025",
+      "edu3.name": "Техника и психология продаж (SPIN)",
+      "edu3.meta": "M-Factor, Исломбек Ибрагимов · 2025",
+      "edu4.name": "Prompt Engineering",
+      "edu4.meta": "Najot Ta’lim · 2026",
+      "sk.title": "Навыки",
+      "sk1": "Таргетированная реклама (Meta Ads)",
+      "sk2": "Контент-маркетинг",
+      "sk3": "Личный бренд",
+      "sk4": "Воронка продаж",
+      "sk5": "amoCRM",
+      "sk6": "SPIN",
+      "sk7": "KPI и управление командой",
+      "sk8": "B2B-переговоры с высоким чеком",
+      "sk9": "Промпт-инжиниринг",
+      "sk10": "ChatGPT / Claude",
+      "sk11": "Аналитика в Google Sheets",
+      "langs.title": "Языки",
+      "lang.uz": "Узбекский",
+      "lang.uzLevel": "родной",
+      "lang.ru": "Русский",
+      "lang.ruLevel": "B1",
 
-    'work.title.span': "Мой Опыт",
-    'work.title.rest': "Работы & Образование",
-    'work.tab.exp':    "Опыт",
-    'work.tab.edu':    "Образование & Курсы",
+      "contact.eyebrow": "Контакты",
+      "contact.title": "Коротко опишите <span class=\"soft\">вашу задачу.</span>",
+      "contact.lead": "Быстрее всего — в Telegram. На заявку через форму тоже отвечу.",
+      "contact.write": "Написать",
+      "contact.call": "Позвонить",
+      "form.name": "Ваше имя",
+      "form.contact": "Telegram или телефон",
+      "form.service": "Направление",
+      "form.opt0": "Выберите",
+      "form.opt1": "Маркетинг / таргет",
+      "form.opt2": "Система продаж",
+      "form.opt3": "Внедрение AI",
+      "form.opt4": "Другое",
+      "form.message": "Сообщение",
+      "ph.name": "Ваше имя",
+      "ph.contact": "@username или +998 …",
+      "ph.message": "Коротко опишите задачу или вопрос",
+      "form.submit": "Отправить",
+      "form.sending": "Отправка…",
+      "form.note": "Данные используются только для ответа вам.",
+      "form.err": "Пожалуйста, заполните имя, контакт и сообщение.",
+      "form.okTitle": "Спасибо, сообщение получено",
+      "form.okText": "Скоро свяжусь с вами.",
+      "form.tgTitle": "Сообщение готово",
+      "form.tgText": "Telegram открылся в новом окне — отправьте сообщение там. Если не открылся:",
+      "form.tgLink": "Отправить в Telegram",
+      "form.tgIntro": "Здравствуйте! Сообщение с сайта.",
 
-    'work.highway.title': "B2B Менеджер по продажам",
-    'work.highway.sub':   "HighWay (Консалтинг зарубежного образования)",
-    'work.highway.time':  "Март 2026 —<br>Июль 2026",
-    'work.highway.desc':  "Выстроил отдел продаж с нуля в консалтинговой компании по зарубежному образованию. Разработал полные стратегии обучения менеджеров и внедрил передовые техники продаж. Результат: 40 успешных договоров в месяц и оборот $40,000+/мес.",
+      "footer.rights": "Все права защищены.",
 
-    'work.nurinvest.title': "B2B Менеджер по продажам & Консультант",
-    'work.nurinvest.sub':   "Nurinvest (Инвестиционный консультант)",
-    'work.nurinvest.time':  "Февраль 2025 —<br>Декабрь 2025",
-    'work.nurinvest.desc':  "Профессиональные консультации и переговоры по инвестиционным продуктам. За 10 месяцев привлечено 30 крупных инвесторов и обеспечено $250,000+ инвестиций.",
+      "case.back": "Все кейсы",
+      "case.problem": "Проблема",
+      "case.solution": "Решение",
+      "case.result": "Результат",
+      "case.cta": "Похожая задача? Давайте обсудим.",
+      "case.all": "Все кейсы",
+      "hw.lead": "Систематизация отдела продаж с нуля в компании, консультирующей по образованию за рубежом.",
+      "hw.probTitle": "Лиды терялись",
+      "hw.prob1": "Лиды не обрабатывались вовремя",
+      "hw.prob2": "Продавцы отвечали на возражения размыто",
+      "hw.prob3": "Воронку никто не отслеживал",
+      "hw.solTitle": "Система и правила",
+      "hw.sol1": "Выстроена воронка в AmoCRM",
+      "hw.sol2": "Написаны скрипты на основе SPIN",
+      "hw.sol3": "Внедрены ежедневные KPI",
+      "hw.sol4": "Продавцы обучены с нуля",
+      "hw.resTitle": "Стабильный поток",
+      "hw.res1": "40 международных договоров в месяц",
+      "hw.res2": "$40,000+ ежемесячного оборота",
+      "hw.res3": "Скорость обработки лидов выросла в 3 раза",
+      "nu.lead": "Сделки с высоким чеком с крупными инвесторами в инвестиционном консалтинге.",
+      "nu.probTitle": "Большая сумма — большая ответственность",
+      "nu.probText": "Для крупного инвестора каждое решение связано с большой суммой: ему нужно ясно видеть доходность и получать открытые ответы на вопросы, а этапы сделки должны быть под контролем.",
+      "nu.solTitle": "Прозрачность и индивидуальный подход",
+      "nu.sol1": "Сегментация портфеля",
+      "nu.sol2": "Прозрачные презентации по доходности",
+      "nu.sol3": "Работа с возражениями",
+      "nu.sol4": "Индивидуальный план для каждого инвестора",
+      "nu.sol5": "Контроль этапов в AmoCRM",
+      "nu.resTitle": "Портфель, построенный на доверии",
+      "nu.res1": "Портфель из 30 крупных инвесторов",
+      "nu.res2": "Привлечено $250,000+ прямых инвестиций",
+      "nu.res3": "10 месяцев B2B-сделок с высоким чеком",
 
-    'edu.najot.title': "Prompt Engineering (Искусственный Интеллект)",
-    'edu.najot.sub':   "Najot Ta'lim (Samandar Sultonov)",
-    'edu.najot.desc':  "Глубокое изучение современных инструментов ИИ (LLM, ChatGPT, Claude) для автоматизации продаж, воронок и скриптов общения с клиентами.",
+      "cv.save": "Сохранить PDF",
+      "cv.back": "Вернуться на сайт",
+      "cv.summary": "Кратко",
+      "cv.exp": "Опыт работы",
+      "cv.contacts": "Контакты"
+    },
 
-    'edu.mfactor.title': "Техники и Психология Продаж",
-    'edu.mfactor.sub':   "M-Factor (Islombek Ibragimov)",
-    'edu.mfactor.desc':  "SPIN-техники продаж, работа с возражениями, выявление скрытых потребностей клиента и искусство закрытия крупных сделок.",
+    en: {
+      "title.index": "Muhammadyusuf Mahmudov — Marketer, AI and Sales Expert",
+      "title.highway": "HighWay case — a sales team from scratch | Muhammadyusuf Mahmudov",
+      "title.nurinvest": "Nurinvest case — a portfolio of major investors | Muhammadyusuf Mahmudov",
+      "title.cv": "CV — Muhammadyusuf Mahmudov",
 
-    'edu.ibrahim.title': "Систематизация Продаж",
-    'edu.ibrahim.sub':   "Ibrohim Gulyamov",
-    'edu.ibrahim.desc':  "Построение устойчивой системы отдела продаж, KPI-механизмы, контроль менеджеров и планомерный рост оборота.",
+      "a11y.skip": "Skip to content",
+      "a11y.theme": "Light or dark mode",
+      "a11y.menu": "Menu",
+      "a11y.lang": "Choose language",
 
-    'edu.uni.title': "Бакалавр",
-    'edu.uni.sub':   "Гулистанский Государственный Университет",
-    'edu.uni.time':  "2020 — 2024",
-    'edu.uni.desc':  "Высшее образование (степень бакалавра), формирование дисциплины, лидерства и навыков управления командой.",
+      "nav.about": "About",
+      "nav.services": "Expertise",
+      "nav.work": "Experience",
+      "nav.projects": "Cases",
+      "nav.contact": "Contact",
+      "nav.cv": "CV",
 
-    'skills.title.prefix': "Мои",
-    'skills.title.span':   "Навыки",
-    'skills.s1.title': "Продажи и Менеджмент",
-    'skills.s1.desc':  "Полная систематизация продаж через AmoCRM, закрытие крупных B2B и инвестиционных сделок, управление командой и контроль KPI.",
-    'skills.s1.sub':   "Ключевые Навыки",
-    'skills.s2.title': "AI & Современные Инструменты",
-    'skills.s2.desc':  "Ускорение процессов продаж и ведение точной аналитики с помощью современного ИИ.",
-    'skills.s2.sub':   "Технологические Инструменты",
+      "name": "Muhammadyusuf Mahmudov",
+      "role": "Marketer · AI · Sales Expert",
+      "city": "Tashkent",
 
-    'contact.title':     "Контакт",
-    'contact.desc':      "Если у вас есть вопрос или предложение, напишите мне.",
-    'contact.copybtn':   "Скопировать Номер",
-    'contact.phone.title':    "Телефон",
-    'contact.telegram.title': "Telegram",
-    'contact.email.title':    "Email",
-    'contact.location.title': "Локация",
-    'contact.location.val':   "Ташкент, Узбекистан",
-    'contact.social.title':   "Социальные Сети",
-    'contact.quick.title':    "Быстрая Связь",
-    'contact.call.link':      "Позвонить (50-053-48-12)",
-    'contact.email.link':     "Написать Email",
+      "hero.chip": "Head of Marketing at MetaSell",
+      "hero.title": "<span class=\"line\">Marketer&nbsp;<span class=\"sep\">·</span>&nbsp;AI</span><span class=\"line\">Sales Expert</span>",
+      "hero.lead": "I help businesses connect lead flow, the sales system and AI into one chain — so no inquiry from ads gets lost, and salespeople take it all the way to a deal by clear rules.",
+      "hero.cta": "Get in touch",
+      "hero.cases": "Case studies",
+      "hero.cv": "CV",
+      "hero.photoAlt": "Photo of Muhammadyusuf Mahmudov",
+      "hero.now": "Now",
+      "hero.nowRole": "MetaSell — Head of Marketing",
+      "phone.label": "Phone",
 
-    'form.title':    "Написать Сообщение",
-    'form.desc':     "Оставьте свои данные, и я свяжусь с вами в ближайшее время.",
-    'form.name.lbl': "Ваше Имя *",
-    'form.name.ph':  "Введите ваше имя",
-    'form.contact.lbl': "Telegram или Телефон *",
-    'form.contact.ph':  "+998 50 053-48-12 или @username",
-    'form.service.lbl': "Интересующее Направление",
-    'form.opt1': "Систематизация отдела продаж",
-    'form.opt2': "Настройка и интеграция AmoCRM",
-    'form.opt3': "Привлечение инвестиций (чеки $10K+)",
-    'form.opt4': "B2B переговоры и крупные сделки",
-    'form.opt5': "Prompt Engineering и AI в продажах",
-    'form.opt6': "Другое сотрудничество",
-    'form.msg.lbl': "Сообщение *",
-    'form.msg.ph':  "Напишите ваше сообщение...",
-    'form.submit':  "Отправить Сообщение",
+      "stat.invest": "in direct investment raised",
+      "stat.investors": "major investors in portfolio",
+      "stat.deals": "international contracts per month",
+      "stat.revenue": "monthly sales volume",
 
-    'footer.copy': "Все права защищены",
-    'toast.copied': "Номер скопирован! 📋",
-  },
+      "now.eyebrow": "Current role",
+      "now.title": "Building marketing at MetaSell <span class=\"soft\">as a system.</span>",
+      "now.text": "MetaSell is an AI CRM for businesses in Uzbekistan. Since November 2026 I have led its marketing, looking at the whole path — from the ad to the sales team.",
+      "now.company": "AI CRM for businesses in Uzbekistan",
+      "now.role": "Head of Marketing",
+      "now.period": "Nov 2026 — Present",
+      "now.li1": "Marketing strategy",
+      "now.li2": "Paid social (Meta Ads)",
+      "now.li3": "Content and brand face",
+      "now.li4": "Working on lead quality together with the sales team",
+      "now.badge": "Current role",
 
-  en: {
-    'nav.about':    "About Me",
-    'nav.projects': "Cases",
-    'nav.work':     "Experience",
-    'nav.skills':   "Skills",
-    'nav.contact':  "Contact",
+      "services.eyebrow": "Expertise",
+      "services.title": "Three areas, <span class=\"soft\">one chain.</span>",
+      "services.lead": "When marketing, sales and AI work in isolation, leads get lost along the way. I connect them.",
+      "s1.title": "Marketing and paid ads",
+      "s1.text": "Building lead flow: Meta Ads campaigns, content and personal brand. The goal is not just more inquiries, but better ones.",
+      "s1.t1": "Meta Ads",
+      "s1.t2": "Content",
+      "s1.t3": "Personal brand",
+      "s2.title": "Sales system",
+      "s2.text": "Funnel, CRM, scripts and KPIs: you can see where every lead stands, and salespeople know what to say. I train sales teams from scratch.",
+      "s2.t1": "Funnel",
+      "s2.t2": "amoCRM",
+      "s2.t3": "SPIN",
+      "s2.t4": "KPI",
+      "s3.title": "AI in sales and marketing",
+      "s3.text": "Prompt engineering, AI assistants and automation of routine work — for everyday practice, not theory.",
+      "s3.t1": "Prompt engineering",
+      "s3.t2": "AI assistants",
+      "s3.t3": "Automation",
 
-    'home.badge':       "Available for B2B Sales Roles",
-    'home.greeting':    "Hello, I'm",
-    'home.btn1':        "Discuss Your Project",
-    'home.btn2':        "Cases",
-    'home.btn_cv':      "Download CV (PDF)",
-    'home.profession1': "B2B Sales Manager",
-    'home.profession2': "Sales Funnels & AmoCRM",
-    'home.prof.label':  "Professional",
-    'proj.details':     "View Case Study",
+      "work.eyebrow": "Experience",
+      "work.title": "Work experience",
+      "hw.desc": "Study-abroad consulting",
+      "hw.role": "B2B Sales Manager",
+      "hw.period": "Mar 2026 — Jul 2026 · 5 months",
+      "hw.p1": "Built the sales department from scratch",
+      "hw.p2": "Introduced an AmoCRM funnel, SPIN scripts and daily KPIs",
+      "hw.p3": "Trained salespeople from scratch",
+      "hw.p4": "Lead processing became 3x faster",
+      "hw.k1": "40 contracts / month",
+      "hw.k2": "$40,000+ monthly volume",
+      "hw.k3": "3x faster",
+      "nu.desc": "Investment consulting",
+      "nu.role": "B2B Sales Manager & Investment Advisor",
+      "nu.period": "Feb 2025 — Dec 2025 · 10 months",
+      "nu.p1": "Managed a portfolio of 30 major investors",
+      "nu.p2": "$250,000+ in direct investment raised",
+      "nu.p3": "An individual plan and a transparent return presentation for every investor",
+      "nu.p4": "Deal-stage control in AmoCRM",
+      "nu.k1": "$250,000+ investment",
+      "nu.k2": "30 investors",
+      "nu.k3": "High-ticket deals",
 
-    'stat.invest.label':    "Investment Attracted (Nurinvest)",
-    'stat.contracts.num':   "40 / mo",
-    'stat.investors.label': "Major Investors Portfolio (Nurinvest)",
-    'stat.revenue.label':   "Monthly Sales Turnover (HighWay)",
-    'stat.contracts.label': "Overseas Education Contracts (HighWay)",
-    'stat.kpi.label':       "AmoCRM & Sales Funnel from scratch",
-    'stat.speed.num':       "2x Speed",
-    'stat.speed.label':     "Prompt Engineering & AI Integration",
+      "projects.eyebrow": "Cases",
+      "projects.title": "How the results were reached — <span class=\"soft\">step by step.</span>",
+      "case.read": "Read the case",
+      "case.hw.tag": "Study abroad · B2B",
+      "case.hw.title": "HighWay: a sales team from scratch",
+      "case.hw.text": "Leads were not handled on time and nobody tracked the funnel. A system was built in 5 months.",
+      "case.nu.tag": "Investment consulting · B2B",
+      "case.nu.title": "Nurinvest: a portfolio of major investors",
+      "case.nu.text": "10 months of work with major investors and step-by-step control of every deal.",
+      "unit.deals": "contracts per month",
+      "unit.revenue": "monthly volume",
+      "unit.invest": "investment raised",
+      "unit.investors": "major investors",
+      "unit.speed": "faster lead processing",
+      "unit.months": "months",
+      "unit.highticket": "high-ticket deals",
 
-    'about.title.span': "Results-Driven",
-    'about.title.rest': "& Systematic Approach",
-    'about.desc': `My name is Muhammadyusuf. I focus on streamlining B2B sales operations, structuring AmoCRM workflows, and creating predictable sales funnels.<br><br>At <b>Nurinvest</b>, I worked directly with 30 key investors, facilitating over <b>$250,000+</b> in investment capital. Later at <b>HighWay</b>, I built the sales framework <b>from scratch</b>, reaching a consistent pace of <b>40 contracts per month</b> and <b>$40,000+</b> monthly turnover.<br><br>My approach is simple: establish a solid structural foundation first, then scale execution. I also actively integrate <b>Prompt Engineering</b> and AI tools to eliminate friction in daily sales workflows.`,
-    'about.copy.title': "Copy number",
+      "skills.eyebrow": "Approach",
+      "skills.title": "Mindset, education <span class=\"soft\">and skills.</span>",
+      "quote": "Clear systems and rules first, <span class=\"accent\">results second.</span> I bring AI out of theory and into everyday sales and marketing practice.",
+      "edu.title": "Education",
+      "edu1.name": "Gulistan State University",
+      "edu1.meta": "Bachelor’s degree · 2020–2024",
+      "edu2.name": "Building a sales system",
+      "edu2.meta": "Ibrokhim Gulyamov · 2025",
+      "edu3.name": "Sales techniques and psychology (SPIN)",
+      "edu3.meta": "M-Factor, Islombek Ibragimov · 2025",
+      "edu4.name": "Prompt Engineering",
+      "edu4.meta": "Najot Ta’lim · 2026",
+      "sk.title": "Skills",
+      "sk1": "Paid social (Meta Ads)",
+      "sk2": "Content marketing",
+      "sk3": "Personal brand",
+      "sk4": "Sales funnel",
+      "sk5": "amoCRM",
+      "sk6": "SPIN",
+      "sk7": "KPIs and team management",
+      "sk8": "High-ticket B2B negotiation",
+      "sk9": "Prompt engineering",
+      "sk10": "ChatGPT / Claude",
+      "sk11": "Google Sheets analytics",
+      "langs.title": "Languages",
+      "lang.uz": "Uzbek",
+      "lang.uzLevel": "native",
+      "lang.ru": "Russian",
+      "lang.ruLevel": "B1",
 
-    'projects.title.prefix': "My Successful",
-    'projects.title.span':   "Cases",
+      "contact.eyebrow": "Contact",
+      "contact.title": "Tell me briefly <span class=\"soft\">about your task.</span>",
+      "contact.lead": "Telegram is the fastest way. I also reply to messages sent through the form.",
+      "contact.write": "Message",
+      "contact.call": "Call",
+      "form.name": "Your name",
+      "form.contact": "Telegram or phone",
+      "form.service": "Area",
+      "form.opt0": "Choose one",
+      "form.opt1": "Marketing / paid ads",
+      "form.opt2": "Sales system",
+      "form.opt3": "AI integration",
+      "form.opt4": "Other",
+      "form.message": "Message",
+      "ph.name": "Your name",
+      "ph.contact": "@username or +998 …",
+      "ph.message": "Briefly describe your task or question",
+      "form.submit": "Send",
+      "form.sending": "Sending…",
+      "form.note": "Your details are used only to reply to you.",
+      "form.err": "Please fill in your name, contact and message.",
+      "form.okTitle": "Thank you, your message has been received",
+      "form.okText": "I will get back to you soon.",
+      "form.tgTitle": "Your message is ready",
+      "form.tgText": "Telegram opened in a new tab — send the message there. If it did not open:",
+      "form.tgLink": "Send via Telegram",
+      "form.tgIntro": "Hello! A message from your website.",
 
-    'proj1.title':    "Nurinvest: <br />$250,000+ Investment",
-    'proj1.subtitle': "B2B Investment Consulting",
-    'proj1.desc':     "30 major investors secured, generating $250,000+ in direct investment capital for the company.",
+      "footer.rights": "All rights reserved.",
 
-    'proj2.title':    "HighWay: System from Zero,<br>40 Contracts/Month",
-    'proj2.subtitle': "Overseas Education Consulting",
-    'proj2.desc':     "Built the sales department from scratch. Achieved 40 successful contracts per month and $40,000+ in monthly sales revenue.",
+      "case.back": "All cases",
+      "case.problem": "Problem",
+      "case.solution": "Solution",
+      "case.result": "Result",
+      "case.cta": "Facing a similar task? Let’s talk.",
+      "case.all": "All cases",
+      "hw.lead": "Building a sales department from scratch at a study-abroad consulting company.",
+      "hw.probTitle": "Leads were slipping away",
+      "hw.prob1": "Leads were not handled on time",
+      "hw.prob2": "Salespeople gave vague answers to objections",
+      "hw.prob3": "Nobody tracked the funnel",
+      "hw.solTitle": "Systems and rules",
+      "hw.sol1": "Built a funnel in AmoCRM",
+      "hw.sol2": "Wrote SPIN-based scripts",
+      "hw.sol3": "Introduced daily KPIs",
+      "hw.sol4": "Trained salespeople from scratch",
+      "hw.resTitle": "A steady flow",
+      "hw.res1": "40 international contracts per month",
+      "hw.res2": "$40,000+ in monthly sales volume",
+      "hw.res3": "Lead processing became 3x faster",
+      "nu.lead": "High-ticket deals with major investors in investment consulting.",
+      "nu.probTitle": "Large sums, large responsibility",
+      "nu.probText": "For a major investor every decision involves a large sum: they need to see returns clearly and get open answers to their questions, while every deal stage has to stay under control.",
+      "nu.solTitle": "Transparency and an individual approach",
+      "nu.sol1": "Portfolio segmentation",
+      "nu.sol2": "Transparent return presentations",
+      "nu.sol3": "Objection handling",
+      "nu.sol4": "An individual plan for every investor",
+      "nu.sol5": "Stage control in AmoCRM",
+      "nu.resTitle": "A portfolio built on trust",
+      "nu.res1": "A portfolio of 30 major investors",
+      "nu.res2": "$250,000+ in direct investment raised",
+      "nu.res3": "10 months of high-ticket B2B deals",
 
-    'work.title.span': "My Work",
-    'work.title.rest': "Experience & Education",
-    'work.tab.exp':    "Experience",
-    'work.tab.edu':    "Education & Courses",
-
-    'work.highway.title': "B2B Sales Manager",
-    'work.highway.sub':   "HighWay (Overseas Education Consulting)",
-    'work.highway.time':  "March 2026 —<br>July 2026",
-    'work.highway.desc':  "Built the sales department from scratch at an overseas education consulting company. Designed full manager training strategies and implemented advanced sales techniques, achieving 40 successful contracts per month and $40,000+/mo turnover.",
-
-    'work.nurinvest.title': "B2B Sales Manager & Consultant",
-    'work.nurinvest.sub':   "Nurinvest (Investment Consultant)",
-    'work.nurinvest.time':  "Feb 2025 —<br>Dec 2025",
-    'work.nurinvest.desc':  "Professional consultations and negotiations on investment products. In 10 months, secured 30 major investors and raised $250,000+ in direct investment capital.",
-
-    'edu.najot.title': "Prompt Engineering (Artificial Intelligence)",
-    'edu.najot.sub':   "Najot Ta'lim (Samandar Sultonov)",
-    'edu.najot.desc':  "In-depth study of modern AI tools (LLM, ChatGPT, Claude) for sales automation, funnels, and client communication scripts.",
-
-    'edu.mfactor.title': "Sales Techniques & Psychology",
-    'edu.mfactor.sub':   "M-Factor (Islombek Ibragimov)",
-    'edu.mfactor.desc':  "SPIN selling, objection handling, identifying hidden client needs, and mastering high-ticket deal closure.",
-
-    'edu.ibrahim.title': "Sales Systematisation",
-    'edu.ibrahim.sub':   "Ibrohim Gulyamov",
-    'edu.ibrahim.desc':  "Building a stable sales department, KPI mechanisms, manager oversight, and planned revenue growth.",
-
-    'edu.uni.title': "Bachelor's Degree",
-    'edu.uni.sub':   "Gulistan State University",
-    'edu.uni.time':  "2020 — 2024",
-    'edu.uni.desc':  "Higher education (Bachelor's degree), developing discipline, leadership, and team management skills.",
-
-    'skills.title.prefix': "My",
-    'skills.title.span':   "Skills",
-    'skills.s1.title': "Sales & Management",
-    'skills.s1.desc':  "Full sales systematisation via AmoCRM, closing high-ticket B2B and investment deals, team management and KPI control.",
-    'skills.s1.sub':   "Core Skills",
-    'skills.s2.title': "AI & Modern Tools",
-    'skills.s2.desc':  "Accelerating sales processes and maintaining precise analytics using modern AI tools.",
-    'skills.s2.sub':   "Tech Stack",
-
-    'contact.title':     "Contact",
-    'contact.desc':      "Feel free to reach out if you have a question or proposal.",
-    'contact.copybtn':   "Copy Phone Number",
-    'contact.phone.title':    "Phone",
-    'contact.telegram.title': "Telegram",
-    'contact.email.title':    "Email",
-    'contact.location.title': "Location",
-    'contact.location.val':   "Tashkent, Uzbekistan",
-    'contact.social.title':   "Social Media",
-    'contact.quick.title':    "Quick Contact",
-    'contact.call.link':      "Call (50-053-48-12)",
-    'contact.email.link':     "Email Me",
-
-    'form.title':    "Send a Message",
-    'form.desc':     "Leave your details and I will get back to you shortly.",
-    'form.name.lbl': "Your Name *",
-    'form.name.ph':  "Enter your name",
-    'form.contact.lbl': "Telegram or Phone *",
-    'form.contact.ph':  "+998 50 053-48-12 or @username",
-    'form.service.lbl': "Area of Interest",
-    'form.opt1': "Sales department systematisation",
-    'form.opt2': "AmoCRM setup and integration",
-    'form.opt3': "Investment attraction ($10K+ tickets)",
-    'form.opt4': "B2B negotiations and major deals",
-    'form.opt5': "Prompt Engineering and AI in sales",
-    'form.opt6': "Other collaboration",
-    'form.msg.lbl': "Message *",
-    'form.msg.ph':  "Write your message...",
-    'form.submit':  "Send Message",
-
-    'footer.copy': "All Rights Reserved By",
-    'toast.copied': "Phone number copied! 📋",
-  }
-};
-
-/* =============================================
-   TILNI O'ZGARTIRISH (applyLanguage)
-   ============================================= */
-function applyLanguage(lang) {
-  if (!translations[lang]) lang = 'uz';
-
-  const t = translations[lang];
-
-  // Oddiy matnlar (textContent / innerHTML)
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) {
-      if (t[key].includes('<') && t[key].includes('>')) {
-        el.innerHTML = t[key];
-      } else {
-        el.textContent = t[key];
-      }
+      "cv.save": "Save as PDF",
+      "cv.back": "Back to website",
+      "cv.summary": "Summary",
+      "cv.exp": "Work experience",
+      "cv.contacts": "Contact"
     }
-  });
+  };
 
-  // Atributlar (masalan: placeholder, title)
-  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
-    const attr = el.getAttribute('data-i18n-attr');
-    const key  = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) {
-      el.setAttribute(attr, t[key]);
-    }
-  });
+  var LANGS = ["uz", "ru", "en"];
+  var KEY = "lang";
 
-  // Til tugmalarining active holatini yangilash
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-  });
-
-  // HTML lang atributini yangilash
-  document.documentElement.setAttribute('lang', lang);
-
-  // Tanlangan tilni localStorage ga saqlash
-  localStorage.setItem('ym_language', lang);
-}
-
-/* =============================================
-   TEMA (DARK / LIGHT)
-   ============================================= */
-function applyTheme(theme) {
-  const isLight = theme === 'light';
-  document.body.classList.toggle('light-theme', isLight);
-
-  const icon = document.querySelector('#theme-toggle i');
-  if (icon) {
-    icon.className = isLight ? 'ri-moon-line' : 'ri-sun-line';
+  function getLang() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) { /* bloklangan */ }
+    return LANGS.indexOf(saved) > -1 ? saved : "uz";
   }
 
-  localStorage.setItem('ym_theme', theme);
-}
-
-/* =============================================
-   DOM YUKLANGANDA ISHGA TUSHISH
-   ============================================= */
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Saqlangan yoki standart tilni yuklash
-  const savedLang = localStorage.getItem('ym_language') || 'uz';
-  applyLanguage(savedLang);
-
-  // Til tugmalariga click hodisasini ulash
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lang = btn.getAttribute('data-lang');
-      applyLanguage(lang);
-    });
-  });
-
-  // 2. Saqlangan yoki standart temani yuklash (standart: dark)
-  const savedTheme = localStorage.getItem('ym_theme') || 'dark';
-  applyTheme(savedTheme);
-
-  // Tema tugmasiga click hodisasini ulash
-  const themeToggle = document.getElementById('theme-toggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(newTheme);
-    });
+  function t(key, lang) {
+    var l = lang || current;
+    var d = DICT[l] || DICT.uz;
+    return d[key] != null ? d[key] : (DICT.uz[key] != null ? DICT.uz[key] : key);
   }
-});
+
+  function each(sel, fn) {
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) fn(list[i]);
+  }
+
+  var current = getLang();
+
+  function apply(lang) {
+    if (LANGS.indexOf(lang) < 0) lang = "uz";
+    current = lang;
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* bloklangan */ }
+    document.documentElement.setAttribute("lang", lang);
+
+    each("[data-i18n]", function (el) { el.innerHTML = t(el.getAttribute("data-i18n")); });
+    each("[data-i18n-ph]", function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+    each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    each("[data-i18n-alt]", function (el) { el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"))); });
+    each("[data-lang]", function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+
+    var titleKey = document.body && document.body.getAttribute("data-title-key");
+    if (titleKey) document.title = t(titleKey);
+
+    document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
+  }
+
+  window.I18N = {
+    dict: DICT,
+    langs: LANGS,
+    t: t,
+    apply: apply,
+    get lang() { return current; }
+  };
+})();

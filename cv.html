@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV — Mahmudov Muhammadyusuf</title>
+  <meta name="description" content="Mahmudov Muhammadyusuf CV: marketolog, AI va sotuv boʻyicha ekspert. MetaSell’da marketing rahbari.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yucufmahmudov.uz/cv.html">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="static/css/style.css">
+  <style>
+    /* CV doim yorug' rejimda (chop etish uchun); ranglar style.css o'zgaruvchilaridan */
+    body { background: var(--bg-2); font-size: 14px; line-height: 1.5; }
+    .cv-toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .sheet { width: 210mm; max-width: calc(100% - 24px); min-height: 297mm; margin: 24px auto; background: var(--surface); box-shadow: var(--shadow-lg); padding: 16mm 16mm 14mm; }
+    .cv-head { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+    .cv-head h1 { font-size: 30px; letter-spacing: -.03em; }
+    .cv-role { margin-top: 6px; font-size: 16px; font-weight: 500; color: var(--accent); }
+    .cv-photo { width: 92px; height: 92px; border-radius: 16px; object-fit: cover; object-position: center 20%; border: 1px solid var(--line); }
+    .cv-contacts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+    .cv-contacts span, .cv-contacts a { display: inline-flex; align-items: center; gap: 5px; }
+    .cv-contacts i { color: var(--accent); }
+    .cv-grid { display: grid; grid-template-columns: 1fr 64mm; gap: 10mm; margin-top: 18px; }
+    .cv-sec { margin-bottom: 18px; }
+    .cv-sec h2 { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .cv-job { margin-bottom: 14px; break-inside: avoid; }
+    .cv-job-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .cv-job-top b { font-size: 15px; }
+    .cv-job-top > span { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+    .cv-job .sub { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
+    .cv-job ul { list-style: disc; padding-left: 18px; color: var(--ink-2); }
+    .cv-job li { margin: 2px 0; }
+    .cv-side ul li { margin-bottom: 8px; }
+    .cv-side b { display: block; font-weight: 600; }
+    .cv-side small { color: var(--muted); font-size: 12.5px; }
+    .cv-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cv-tags span { padding: 3px 8px; border-radius: 6px; background: var(--bg-2); font-size: 12px; color: var(--ink-2); }
+    .cv-quote .accent { color: var(--accent); }
+    .cv-quote { font-size: 13.5px; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 10px; }
+    @media (max-width: 720px) {
+      .sheet { padding: 20px; min-height: 0; }
+      .cv-grid { grid-template-columns: 1fr; gap: 0; }
+      .cv-head { grid-template-columns: 1fr; }
+      .cv-photo { order: -1; }
+    }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: var(--surface); }
+      .cv-toolbar { display: none; }
+      .sheet { margin: 0; box-shadow: none; width: 210mm; max-width: none; min-height: 297mm; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body data-title-key="title.cv">
+  <div class="cv-toolbar">
+    <button type="button" class="btn btn-primary btn-sm" onclick="window.print()"><i class="ri-download-2-line" aria-hidden="true"></i><span data-i18n="cv.save">PDF saqlash</span></button>
+    <a class="btn btn-secondary btn-sm" href="index.html"><i class="ri-arrow-left-line" aria-hidden="true"></i><span data-i18n="cv.back">Saytga qaytish</span></a>
+    <div class="lang-switch" role="group" aria-label="Tilni tanlash" data-i18n-aria="a11y.lang">
+      <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="cv-head">
+      <div>
+        <h1 data-i18n="name">Mahmudov Muhammadyusuf</h1>
+        <p class="cv-role" data-i18n="role">Marketolog · AI · Sotuv boʻyicha ekspert</p>
+        <div class="cv-contacts">
+          <a href="https://t.me/muhammadyucufmm"><i class="ri-telegram-fill" aria-hidden="true"></i>@muhammadyucufmm</a>
+          <a href="tel:+998500534812"><i class="ri-phone-line" aria-hidden="true"></i>+998 50 053 48 12</a>
+          <a href="https://www.instagram.com/yucufmahmudov/"><i class="ri-instagram-line" aria-hidden="true"></i>@yucufmahmudov</a>
+          <a href="mailto:muhammadyucufmahmudov@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i>muhammadyucufmahmudov@gmail.com</a>
+          <a href="https://www.linkedin.com/in/yucufmahmudov"><i class="ri-linkedin-box-line" aria-hidden="true"></i>linkedin.com/in/yucufmahmudov</a>
+          <span><i class="ri-map-pin-line" aria-hidden="true"></i><span data-i18n="city">Toshkent</span></span>
+          <a href="https://yucufmahmudov.uz/"><i class="ri-global-line" aria-hidden="true"></i>yucufmahmudov.uz</a>
+        </div>
+      </div>
+      <img class="cv-photo" src="https://yucufmahmudov.uz/static/images/profile-hero.jpg" alt="Mahmudov Muhammadyusuf" data-i18n-alt="hero.photoAlt">
+    </header>
+
+    <div class="cv-grid">
+      <div class="cv-main">
+        <section class="cv-sec">
+          <h2 data-i18n="cv.summary">Qisqacha</h2>
+          <p data-i18n="hero.lead">Bizneslarga lid oqimi, sotuv tizimi va AI’ni bitta zanjirga bogʻlashda yordam beraman: reklamadan kelgan murojaat yoʻqolmasin, sotuvchi esa uni aniq qoidalar bilan bitimgacha olib borsin.</p>
+        </section>
+
+        <section class="cv-sec">
+          <h2 data-i18n="cv.exp">Ish tajribasi</h2>
+          <div class="cv-job">
+            <div class="cv-job-top"><b>MetaSell — <span data-i18n="now.role">Marketing rahbari</span></b><span data-i18n="now.period">Noyabr 2026 — hozir</span></div>
+            <div class="sub" data-i18n="now.company">Oʻzbek bizneslari uchun AI CRM</div>
+            <ul>
+              <li data-i18n="now.li1">Marketing strategiyasi</li>
+              <li data-i18n="now.li2">Target reklama (Meta Ads)</li>
+              <li data-i18n="now.li3">Kontent va brend yuzi</li>
+              <li data-i18n="now.li4">Sotuv boʻlimi bilan lid sifati ustida ishlash</li>
+            </ul>
+          </div>
+          <div class="cv-job">
+            <div class="cv-job-top"><b>HighWay — <span data-i18n="hw.role">B2B sotuv menejeri</span></b><span data-i18n="hw.period">Mart 2026 — Iyul 2026 · 5 oy</span></div>
+            <div class="sub" data-i18n="hw.desc">Chet elda taʼlim konsaltingi</div>
+            <ul>
+              <li data-i18n="hw.p1">Sotuv boʻlimi noldan tizimlashtirildi</li>
+              <li data-i18n="hw.res1">Oyiga 40 ta xalqaro shartnoma</li>
+              <li data-i18n="hw.res2">$40,000+ oylik savdo aylanmasi</li>
+              <li data-i18n="hw.p4">Lidlarni qayta ishlash tezligi 3 barobar oshdi</li>
+              <li data-i18n="hw.p2">AmoCRM’da voronka, SPIN skriptlar va kunlik KPI joriy qilindi</li>
+              <li data-i18n="hw.p3">Sotuvchilar noldan oʻqitildi</li>
+            </ul>
+          </div>
+          <div class="cv-job">
+            <div class="cv-job-top"><b>Nurinvest — <span data-i18n="nu.role">B2B sotuv menejeri va investitsion maslahatchi</span></b><span data-i18n="nu.period">Fevral 2025 — Dekabr 2025 · 10 oy</span></div>
+            <div class="sub" data-i18n="nu.desc">Investitsiya konsaltingi</div>
+            <ul>
+              <li data-i18n="nu.p1">30 nafar yirik investordan iborat portfel bilan ishlandi</li>
+              <li data-i18n="nu.p2">$250,000+ toʻgʻridan-toʻgʻri investitsiya jalb qilindi</li>
+              <li data-i18n="nu.p3">Har bir investor uchun individual reja va daromadlilik boʻyicha shaffof taqdimot</li>
+              <li data-i18n="nu.p4">AmoCRM orqali bitim bosqichlari nazorati</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-sec">
+          <p class="cv-quote" data-i18n="quote">Avval aniq tizim va qoidalar, <span class="accent">keyin natija.</span> AI’ni nazariya emas, kundalik sotuv va marketing amaliyotiga olib kiraman.</p>
+        </section>
+      </div>
+
+      <aside class="cv-side">
+        <section class="cv-sec">
+          <h2 data-i18n="edu.title">Taʼlim</h2>
+          <ul>
+            <li><b data-i18n="edu1.name">Guliston davlat universiteti</b><small data-i18n="edu1.meta">Bakalavr · 2020–2024</small></li>
+            <li><b data-i18n="edu2.name">Sotuvni tizimlashtirish</b><small data-i18n="edu2.meta">Ibrohim Gulyamov · 2025</small></li>
+            <li><b data-i18n="edu3.name">Sotuv texnikasi va psixologiyasi (SPIN)</b><small data-i18n="edu3.meta">M-Factor, Islombek Ibragimov · 2025</small></li>
+            <li><b data-i18n="edu4.name">Prompt Engineering</b><small data-i18n="edu4.meta">Najot Taʼlim · 2026</small></li>
+          </ul>
+        </section>
+        <section class="cv-sec">
+          <h2 data-i18n="sk.title">Koʻnikmalar</h2>
+          <div class="cv-tags">
+            <span data-i18n="sk1">Target reklama (Meta Ads)</span><span data-i18n="sk2">Kontent marketing</span><span data-i18n="sk3">Shaxsiy brend</span>
+            <span data-i18n="sk4">Sotuv voronkasi</span><span data-i18n="sk5">amoCRM</span><span data-i18n="sk6">SPIN</span>
+            <span data-i18n="sk7">KPI va jamoa boshqaruvi</span><span data-i18n="sk8">Yuqori chekli B2B muzokaralar</span>
+            <span data-i18n="sk9">Prompt engineering</span><span data-i18n="sk10">ChatGPT / Claude</span><span data-i18n="sk11">Google Sheets analitika</span>
+          </div>
+        </section>
+        <section class="cv-sec">
+          <h2 data-i18n="langs.title">Tillar</h2>
+          <ul>
+            <li><b data-i18n="lang.uz">Oʻzbek</b><small data-i18n="lang.uzLevel">ona tili</small></li>
+            <li><b data-i18n="lang.ru">Rus</b><small data-i18n="lang.ruLevel">B1</small></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="static/js/i18n.js"></script>
+  <script>
+    (function () {
+      if (!window.I18N) return;
+      window.I18N.apply(window.I18N.lang);
+      var btns = document.querySelectorAll("[data-lang]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () { window.I18N.apply(this.getAttribute("data-lang")); });
+      }
+    })();
+  </script>
+</body>
+</html>

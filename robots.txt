@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://yucufmahmudov.uz/sitemap.xml
-Sitemap: https://yucufmahmudovv.vercel.app/sitemap.xml

@@ -1,245 +1,170 @@
-<!doctype html>
-<html lang="uz">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HighWay Keysi | Mahmudov Muhammadyusuf — B2B Sotuv Menejeri</title>
-    <meta name="description" content="HighWay kompaniyasida sotuv bo'limini 0 dan tizimlashtirish, oyiga 40 ta xalqaro shartnoma va $40,000+ oylik aylanma keysi." />
-    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
-    <link rel="stylesheet" href="/static/css/styles.css?v=30" />
-    <style>
-      .case-detail {
-        max-width: 860px;
-        margin: 5rem auto 3rem;
-        padding: 2.5rem;
-        background: var(--container-color);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 2rem;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-      }
-      body.light-theme .case-detail {
-        background: #ffffff;
-        border-color: #e2e8f0;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-      }
-      .case-badge {
-        display: inline-block;
-        padding: 0.35rem 1rem;
-        background: rgba(124, 58, 237, 0.15);
-        border: 1px solid rgba(124, 58, 237, 0.3);
-        color: #a78bfa;
-        border-radius: 2rem;
-        font-family: var(--second-font);
-        font-size: 0.8rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-      }
-      body.light-theme .case-badge {
-        background: #ede9fe;
-        color: #6d28d9;
-        border-color: #ddd6fe;
-      }
-      .case-title {
-        font-family: var(--second-font);
-        font-size: 2rem;
-        color: var(--title-color);
-        margin-bottom: 1rem;
-        line-height: 1.3;
-      }
-      body.light-theme .case-title {
-        color: #0f172a;
-      }
-      .case-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        margin-bottom: 2rem;
-        padding-bottom: 1.5rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        font-size: 0.9rem;
-        color: var(--text-color-light);
-      }
-      body.light-theme .case-meta {
-        border-color: #e2e8f0;
-        color: #64748b;
-      }
-      .case-meta span {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-      }
-      .case-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
-        margin-bottom: 2.5rem;
-      }
-      .metric-box {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 1.25rem;
-        border-radius: 1.25rem;
-        text-align: center;
-      }
-      body.light-theme .metric-box {
-        background: #f8fafc;
-        border-color: #e2e8f0;
-      }
-      .metric-value {
-        font-family: var(--second-font);
-        font-size: 1.6rem;
-        font-weight: 700;
-        color: #a78bfa;
-        margin-bottom: 0.25rem;
-      }
-      body.light-theme .metric-value {
-        color: #4f46e5;
-      }
-      .metric-label {
-        font-size: 0.8rem;
-        color: var(--text-color);
-      }
-      body.light-theme .metric-label {
-        color: #475569;
-      }
-      .case-section {
-        margin-bottom: 2rem;
-      }
-      .case-section h3 {
-        font-family: var(--second-font);
-        font-size: 1.25rem;
-        color: var(--title-color);
-        margin-bottom: 0.75rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      body.light-theme .case-section h3 {
-        color: #0f172a;
-      }
-      .case-section p {
-        font-size: 1rem;
-        line-height: 1.75;
-        color: var(--text-color);
-      }
-      body.light-theme .case-section p {
-        color: #334155;
-      }
-      .case-section ul {
-        list-style: none;
-        padding: 0;
-      }
-      .case-section li {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.6rem;
-        margin-bottom: 0.75rem;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        color: var(--text-color);
-      }
-      body.light-theme .case-section li {
-        color: #334155;
-      }
-      .case-section li i {
-        color: #4ade80;
-        font-size: 1.2rem;
-        margin-top: 0.1rem;
-      }
-      .case-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        margin-top: 2.5rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      body.light-theme .case-actions {
-        border-color: #e2e8f0;
-      }
-    </style>
-  </head>
-  <body>
-    <header class="header" id="header">
-      <nav class="nav container">
-        <a href="/" class="nav__logo">
-          <span class="nav__logo-badge">YM</span>
-          <span class="nav__logo-text">yucuf<span class="nav__logo-accent">mahmudov</span></span>
-        </a>
-        <div class="nav__controls">
-          <button id="theme-toggle" class="nav__theme-btn" title="Tema"><i class="ri-sun-line"></i></button>
-          <a href="/" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;"><i class="ri-arrow-left-line"></i> Bosh sahifa</a>
-        </div>
+<!DOCTYPE html>
+<html lang="uz" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HighWay keysi — sotuv boʻlimi noldan | Mahmudov Muhammadyusuf</title>
+  <meta name="description" content="HighWay keysi: chet elda taʼlim konsaltingida sotuv boʻlimi noldan tizimlashtirildi — oyiga 40 ta xalqaro shartnoma, $40,000+ oylik aylanma, lidlarni qayta ishlash 3 barobar tezroq.">
+  <meta name="theme-color" content="#F5F1EA">
+  <link rel="canonical" href="https://yucufmahmudov.uz/keys/highway.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mahmudov Muhammadyusuf">
+  <meta property="og:url" content="https://yucufmahmudov.uz/keys/highway.html">
+  <meta property="og:title" content="HighWay keysi — sotuv boʻlimi noldan">
+  <meta property="og:description" content="Oyiga 40 ta xalqaro shartnoma, $40,000+ oylik aylanma, lidlarni qayta ishlash 3 barobar tezroq.">
+  <meta property="og:image" content="https://yucufmahmudov.uz/static/images/profile-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HighWay keysi — sotuv boʻlimi noldan">
+  <meta name="twitter:description" content="Oyiga 40 ta xalqaro shartnoma, $40,000+ oylik aylanma, lidlarni qayta ishlash 3 barobar tezroq.">
+  <meta name="twitter:image" content="https://yucufmahmudov.uz/static/images/profile-hero.jpg">
+  <link rel="icon" type="image/svg+xml" href="../static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      d.classList.remove("no-js");
+    })();
+  </script>
+</head>
+<body data-title-key="title.highway">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Asosiy qismga oʻtish</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Mahmudov Muhammadyusuf">
+        <span class="brand-mark" aria-hidden="true">YM</span>
+        <span class="brand-name" data-i18n="name">Mahmudov Muhammadyusuf</span>
+      </a>
+      <nav class="nav" aria-label="Asosiy">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" data-i18n="nav.about">Haqimda</a></li>
+          <li><a href="../index.html#services" data-i18n="nav.services">Yoʻnalishlar</a></li>
+          <li><a href="../index.html#work" data-i18n="nav.work">Tajriba</a></li>
+          <li><a href="../index.html#projects" data-i18n="nav.projects">Keyslar</a></li>
+          <li><a href="../index.html#contact" data-i18n="nav.contact">Bogʻlanish</a></li>
+        </ul>
       </nav>
-    </header>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Tilni tanlash" data-i18n-aria="a11y.lang">
+          <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn theme-toggle" aria-label="Yorugʻ yoki qorongʻi rejim" data-i18n-aria="a11y.theme">
+          <i class="ri-moon-line" aria-hidden="true"></i><i class="ri-sun-line" aria-hidden="true"></i>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="https://t.me/muhammadyucufmm" target="_blank" rel="noopener">
+          <i class="ri-telegram-line" aria-hidden="true"></i><span data-i18n="hero.cta">Bogʻlanish</span>
+        </a>
+        <button type="button" class="icon-btn burger" aria-label="Menyu" data-i18n-aria="a11y.menu" aria-expanded="false" aria-controls="mobileMenu">
+          <i class="ri-menu-line" aria-hidden="true"></i><i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <main class="main container">
-      <article class="case-detail">
-        <span class="case-badge">CHET ELDA TA'LIM KONSALTINGI</span>
-        <h1 class="case-title">HighWay: Sotuv Bo'limini 0 dan Tizimlashtirish</h1>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="m-link" href="../index.html#about" data-i18n="nav.about">Haqimda</a>
+    <a class="m-link" href="../index.html#services" data-i18n="nav.services">Yoʻnalishlar</a>
+    <a class="m-link" href="../index.html#work" data-i18n="nav.work">Tajriba</a>
+    <a class="m-link" href="../index.html#projects" data-i18n="nav.projects">Keyslar</a>
+    <a class="m-link" href="../index.html#contact" data-i18n="nav.contact">Bogʻlanish</a>
+    <a class="m-link" href="../cv.html" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
+    <a class="btn btn-primary" href="https://t.me/muhammadyucufmm" target="_blank" rel="noopener">
+      <i class="ri-telegram-line" aria-hidden="true"></i><span data-i18n="hero.cta">Bogʻlanish</span>
+    </a>
+  </div>
 
-        <div class="case-meta">
-          <span><i class="ri-calendar-line"></i> Mart 2026 — Iyul 2026 (5 oy)</span>
-          <span><i class="ri-user-star-line"></i> B2B Sotuv Menejeri</span>
-          <span><i class="ri-map-pin-line"></i> Toshkent, O'zbekiston</span>
+  <main id="main">
+    <section class="case-hero">
+      <div class="bg-decor" aria-hidden="true"></div>
+      <div class="bg-glow" aria-hidden="true"></div>
+      <div class="container">
+        <a class="back-link" href="../index.html#projects"><i class="ri-arrow-left-line" aria-hidden="true"></i><span data-i18n="case.back">Barcha keyslar</span></a>
+        <h1 class="case-title reveal" data-i18n="case.hw.title">HighWay: sotuv boʻlimi noldan</h1>
+        <div class="case-meta reveal">
+          <span class="chip" data-i18n="hw.desc">Chet elda taʼlim konsaltingi</span>
+          <span class="chip" data-i18n="hw.role">B2B sotuv menejeri</span>
+          <span class="chip" data-i18n="hw.period">Mart 2026 — Iyul 2026 · 5 oy</span>
+        </div>
+        <p class="case-lead reveal" data-i18n="hw.lead">Chet elda taʼlim konsaltingi kompaniyasida sotuv boʻlimini noldan tizimlashtirish.</p>
+        <div class="case-stats">
+          <div class="card stat reveal"><div class="stat-num" data-count="40">40</div><div class="stat-label" data-i18n="unit.deals">shartnoma oyiga</div></div>
+          <div class="card stat reveal"><div class="stat-num" data-count="40" data-prefix="$" data-suffix="K+">$40K+</div><div class="stat-label" data-i18n="unit.revenue">oylik aylanma</div></div>
+          <div class="card stat reveal"><div class="stat-num" data-count="3" data-suffix="x">3x</div><div class="stat-label" data-i18n="unit.speed">lidlarni qayta ishlash tezligi</div></div>
+          <div class="card stat reveal"><div class="stat-num" data-count="5">5</div><div class="stat-label" data-i18n="unit.months">oy</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:40px">
+      <div class="container">
+        <div class="case-steps">
+          <article class="card step reveal">
+            <span class="step-label"><i class="ri-error-warning-line" aria-hidden="true"></i><span data-i18n="case.problem">Muammo</span></span>
+            <h3 data-i18n="hw.probTitle">Lidlar yoʻqolardi</h3>
+            <ul class="job-points">
+              <li data-i18n="hw.prob1">Lidlar oʻz vaqtida ishlanmas edi</li>
+              <li data-i18n="hw.prob2">Sotuvchilar eʼtirozlarga noaniq javob berar edi</li>
+              <li data-i18n="hw.prob3">Voronka kuzatilmas edi</li>
+            </ul>
+          </article>
+          <article class="card step reveal">
+            <span class="step-label"><i class="ri-tools-line" aria-hidden="true"></i><span data-i18n="case.solution">Yechim</span></span>
+            <h3 data-i18n="hw.solTitle">Tizim va qoidalar</h3>
+            <ul class="job-points">
+              <li data-i18n="hw.sol1">AmoCRM’da voronka qurildi</li>
+              <li data-i18n="hw.sol2">SPIN asosida skriptlar yozildi</li>
+              <li data-i18n="hw.sol3">Kunlik KPI joriy qilindi</li>
+              <li data-i18n="hw.sol4">Sotuvchilar noldan oʻqitildi</li>
+            </ul>
+          </article>
+          <article class="card step reveal">
+            <span class="step-label"><i class="ri-line-chart-line" aria-hidden="true"></i><span data-i18n="case.result">Natija</span></span>
+            <h3 data-i18n="hw.resTitle">Barqaror oqim</h3>
+            <ul class="job-points">
+              <li data-i18n="hw.res1">Oyiga 40 ta xalqaro shartnoma</li>
+              <li data-i18n="hw.res2">$40,000+ oylik savdo aylanmasi</li>
+              <li data-i18n="hw.res3">Lidlarni qayta ishlash tezligi 3 barobar oshdi</li>
+            </ul>
+          </article>
         </div>
 
-        <div class="case-grid">
-          <div class="metric-box">
-            <div class="metric-value">40 / oy</div>
-            <div class="metric-label">Xalqaro shartnomalar</div>
+        <div class="card cta-band reveal" style="margin-top:16px">
+          <h2 data-i18n="case.cta">Shunga oʻxshash vazifa bormi? Keling, gaplashamiz.</h2>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://t.me/muhammadyucufmm" target="_blank" rel="noopener"><i class="ri-telegram-line" aria-hidden="true"></i><span data-i18n="hero.cta">Bogʻlanish</span></a>
+            <a class="btn btn-secondary" href="../index.html#projects"><span data-i18n="case.all">Barcha keyslar</span></a>
           </div>
-          <div class="metric-box">
-            <div class="metric-value">$40,000+</div>
-            <div class="metric-label">Oylik savdo aylanmasi</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-value">3x Tezlik</div>
-            <div class="metric-label">Lidlarni qayta ishlash</div>
-          </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="case-section">
-          <h3><i class="ri-error-warning-line" style="color: #ef4444;"></i> 1. Muammo va Boshlang'ich Holat</h3>
-          <p>
-            Sotuv jamoasi tizimsiz ishlar, kelgan lidlar o'z vaqtida qayta ishlanmas va barqaror oylik shartnoma ko'rsatkichi mavjud emas edi. Menedjerlar e'tirozlarga noaniq javob berar, savdo voronkasi bosqichlari kuzatilmas edi.
-          </p>
-        </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">YM</span><span data-i18n="name">Mahmudov Muhammadyusuf</span></div>
+        <p class="footer-copy" style="margin-top:10px"><span data-i18n="role">Marketolog · AI · Sotuv boʻyicha ekspert</span><br><a href="tel:+998500534812">+998 50 053 48 12</a> · <a href="https://t.me/muhammadyucufmm" target="_blank" rel="noopener">@muhammadyucufmm</a> · <a href="https://www.instagram.com/yucufmahmudov/" target="_blank" rel="noopener">@yucufmahmudov</a><br>© <span data-year>2026</span> · <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+      </div>
+      <div class="footer-social">
+        <a href="https://t.me/muhammadyucufmm" target="_blank" rel="noopener" aria-label="Telegram"><i class="ri-telegram-fill"></i></a>
+        <a href="https://www.instagram.com/yucufmahmudov/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="tel:+998500534812" aria-label="+998 50 053 48 12"><i class="ri-phone-line"></i></a>
+        <a href="mailto:muhammadyucufmahmudov@gmail.com" aria-label="Email"><i class="ri-mail-line"></i></a>
+        <a href="https://www.linkedin.com/in/yucufmahmudov" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+      </div>
+    </div>
+  </footer>
 
-        <div class="case-section">
-          <h3><i class="ri-lightbulb-line" style="color: #f59e0b;"></i> 2. Qo'llangan Yechim va Strategiya</h3>
-          <p>
-            Sotuv bo'limi 0 dan to'liq tizimlashtirildi. AmoCRM voronkasi, sotuvchilar uchun SPIN savdo skriptlari va kunlik KPI nazorati o'rnatildi. Sotuvchilar noldan professional darajada o'qitilib, mijozlar bilan muloqot vaqti qisqartirildi.
-          </p>
-        </div>
-
-        <div class="case-section">
-          <h3><i class="ri-checkbox-circle-line" style="color: #22c55e;"></i> 3. Erishilgan Aniq Natijalar</h3>
-          <ul>
-            <li><i class="ri-check-line"></i> Oyiga barqaror <b>40 ta</b> muvaffaqiyatli xalqaro shartnomalarga erishildi.</li>
-            <li><i class="ri-check-line"></i> Oylik savdo aylanmasi <b>$40,000+</b> miqdoriga yetkazildi.</li>
-            <li><i class="ri-check-line"></i> Sotuv jamoasi noldan professional tizimga o'tkazildi.</li>
-            <li><i class="ri-check-line"></i> Lidlar bilan ishlash va konversiya tezligi 3 barobarga oshdi.</li>
-          </ul>
-        </div>
-
-        <div class="case-actions">
-          <a href="https://t.me/muhammadyucufmm" target="_blank" class="btn-primary">
-            Loyiha haqida bog'lanish <i class="ri-arrow-right-up-line"></i>
-          </a>
-          <a href="/" class="btn-secondary">
-            <i class="ri-arrow-left-line"></i> Barcha Keyslar
-          </a>
-        </div>
-      </article>
-    </main>
-
-    <footer class="footer grid">
-      <div class="footer__copy">All Rights Reserved By <span>yucufmahmudov</span></div>
-      <div class="footer__year">&#169; <span>2026</span></div>
-    </footer>
-
-    <script src="/static/js/i18n.js?v=30"></script>
-  </body>
+  <script src="../static/js/i18n.js"></script>
+  <script src="../static/js/main.js"></script>
+</body>
 </html>

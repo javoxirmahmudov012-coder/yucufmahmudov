@@ -198,6 +198,15 @@ from flask import Flask, render_template, request, jsonify, redirect, url_for, s
 def index():
     return render_template('index.html', data=PORTFOLIO_DATA)
 
+@app.route('/index.html')
+def index_html():
+    return redirect('/', code=301)
+
+@app.route('/cv')
+@app.route('/cv.html')
+def cv():
+    return send_from_directory(BASE_DIR, 'cv.html')
+
 @app.route('/keys/<path:filename>')
 def serve_keys(filename):
     if not filename.endswith('.html'):
@@ -207,27 +216,11 @@ def serve_keys(filename):
 
 @app.route('/robots.txt')
 def robots():
-    content = "User-agent: *\nAllow: /\n\nSitemap: https://yucufmahmudov.uz/sitemap.xml\nSitemap: https://yucufmahmudovv.vercel.app/sitemap.xml\n"
-    return Response(content, mimetype='text/plain')
+    return send_from_directory(BASE_DIR, 'robots.txt', mimetype='text/plain')
 
 @app.route('/sitemap.xml')
 def sitemap():
-    content = """<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://yucufmahmudov.uz/</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://yucufmahmudovv.vercel.app/</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-</urlset>"""
-    return Response(content, mimetype='application/xml')
+    return send_from_directory(BASE_DIR, 'sitemap.xml', mimetype='application/xml')
 
 @app.route('/api/contact', methods=['POST'])
 def contact():
