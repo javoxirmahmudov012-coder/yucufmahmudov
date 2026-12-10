@@ -110,6 +110,27 @@
     counters.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Kursor ortidan yumshoq nur (faqat aniq kursorli qurilma) ---------- */
+  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  if (finePointer && !reduceMotion) {
+    var glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    var gx = 0, gy = 0, pending = false;
+    window.addEventListener("pointermove", function (e) {
+      gx = e.clientX; gy = e.clientY;
+      if (!glow.classList.contains("on")) glow.classList.add("on");
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () {
+        glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
+        pending = false;
+      });
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { glow.classList.remove("on"); });
+  }
+
   /* ---------- Bog'lanish formasi ---------- */
   var form = $("#contactForm");
   if (form) {

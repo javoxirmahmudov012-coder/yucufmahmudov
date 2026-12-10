@@ -41,6 +41,9 @@
     .cv-tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .cv-tags span { padding: 3px 8px; border-radius: 6px; background: var(--bg-2); font-size: 12px; color: var(--ink-2); }
     .cv-quote .accent { color: var(--accent); }
+    .sheet { position: relative; overflow: hidden; }
+    .sheet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--gradient); }
+    body { background: var(--bg-2) radial-gradient(60% 40% at 85% 0%, var(--aurora-1), transparent 70%) no-repeat; }
     .cv-quote { font-size: 13.5px; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 10px; }
     @media (max-width: 720px) {
       .sheet { padding: 20px; min-height: 0; }
@@ -52,6 +55,7 @@
     @media print {
       body { background: var(--surface); }
       .cv-toolbar { display: none; }
+      .sheet::before { display: none; }
       .sheet { margin: 0; box-shadow: none; width: 210mm; max-width: none; min-height: 297mm; }
       a { text-decoration: none; }
     }
