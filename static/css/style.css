@@ -650,3 +650,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hp-steps li small { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .hp-steps li.is-now small { color: var(--accent); }
 @media (min-width: 640px) { .hp-steps { flex-direction: row; flex-wrap: nowrap; gap: 14px; } .hp-steps li:first-child { padding-left: 0; } .hp-steps li:first-child::before { content: none; } }
+
+/* hero <picture> o'rami layoutga ta'sir qilmasin */
+.photo-frame picture { display: contents; }
+

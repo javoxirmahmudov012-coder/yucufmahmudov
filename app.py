@@ -294,6 +294,24 @@ def contact():
         'message': f"Tashakkur, {name}! Xabaringiz qabul qilindi."
     })
 
+NOT_FOUND_HTML = """<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Sahifa topilmadi — Mahmudov Muhammadyusuf</title><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F5F1EA;color:#1B1F1D;font-family:Onest,system-ui,sans-serif;text-align:center;padding:24px}b{display:block;font-size:96px;line-height:1;color:#0F5D4A;font-weight:800}p{color:#5d6662;margin:14px 0 26px}a{display:inline-block;background:#0F5D4A;color:#fff;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:600}</style></head><body><main><b>404</b><h1>Sahifa topilmadi</h1><p>Bu manzilda sahifa yoʻq. Страница не найдена. Page not found.</p><a href="/">Bosh sahifaga</a></main></body></html>"""
+
+@app.errorhandler(404)
+def not_found(e):
+    return NOT_FOUND_HTML, 404
+
+@app.after_request
+def add_headers(resp):
+    resp.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    resp.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+    resp.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
+    if request.path.startswith('/static/'):
+        if request.path.startswith('/static/images/'):
+            resp.headers['Cache-Control'] = 'public, max-age=604800'
+        else:
+            resp.headers['Cache-Control'] = 'public, max-age=3600'
+    return resp
+
 @app.route('/messages')
 def view_messages():
     # Murojaatlar (ism, telefon) ochiq sahifada ko'rinmasligi kerak
