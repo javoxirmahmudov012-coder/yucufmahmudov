@@ -173,7 +173,8 @@
         name: form.elements["name"].value.trim(),
         contact: form.elements["contact"].value.trim(),
         service: form.elements["service"].value,
-        message: form.elements["message"].value.trim()
+        message: form.elements["message"].value.trim(),
+        website: form.elements["website"] ? form.elements["website"].value : ""
       };
       if (!formData.name || !formData.contact || !formData.message) { showStatus("err"); return; }
 

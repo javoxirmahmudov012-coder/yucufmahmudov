@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 import os
 import json
+import urllib.request
 from datetime import datetime
-from flask import Flask, render_template, request, jsonify, redirect, url_for, send_file, send_from_directory, Response
+from flask import Flask, render_template, request, jsonify, redirect, url_for, send_file, send_from_directory, Response, abort
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'muhammadyusuf-portfolio-secret-2026'
@@ -222,13 +223,43 @@ def robots():
 def sitemap():
     return send_from_directory(BASE_DIR, 'sitemap.xml', mimetype='application/xml')
 
+def send_to_telegram(msg):
+    """Murojaatni Telegram botga yuboradi. Vercel'da TELEGRAM_BOT_TOKEN va
+    TELEGRAM_CHAT_ID muhit o'zgaruvchilari bo'lishi kerak. Muvaffaqiyatli bo'lsa True."""
+    token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+    chat_id = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
+    if not token or not chat_id:
+        return False
+    text = (
+        "🟢 Saytdan yangi murojaat\n\n"
+        f"Ism: {msg['name']}\n"
+        f"Aloqa: {msg['contact']}\n"
+        f"Yo'nalish: {msg['service'] or '—'}\n"
+        f"Vaqt: {msg['timestamp']}\n\n"
+        f"{msg['message']}"
+    )
+    payload = json.dumps({'chat_id': chat_id, 'text': text, 'disable_web_page_preview': True}).encode('utf-8')
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data=payload, headers={'Content-Type': 'application/json'}, method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            return json.loads(resp.read().decode('utf-8')).get('ok', False)
+    except Exception:
+        return False
+
+
 @app.route('/api/contact', methods=['POST'])
 def contact():
-    data = request.get_json() if request.is_json else request.form.to_dict()
-    name = data.get('name', '').strip()
-    contact_val = data.get('contact', '').strip()
-    service = data.get('service', "Sotuv bo'limi konsaltingi").strip()
-    message = data.get('message', '').strip()
+    data = (request.get_json(silent=True) if request.is_json else request.form.to_dict()) or {}
+    # Spam tuzog'i: odam bu maydonni ko'rmaydi, bot to'ldiradi
+    if str(data.get('website', '')).strip():
+        return jsonify({'success': True})
+
+    name = str(data.get('name', '')).strip()[:100]
+    contact_val = str(data.get('contact', '')).strip()[:100]
+    service = str(data.get('service', '')).strip()[:100]
+    message = str(data.get('message', '')).strip()[:2000]
 
     if not name or not contact_val:
         return jsonify({
@@ -244,17 +275,29 @@ def contact():
         'service': service,
         'message': message
     }
-    save_message(new_msg)
+
+    delivered = send_to_telegram(new_msg)
+    if not delivered:
+        # Lokal ishga tushirilganda faylga yoziladi; Vercel'da yozib bo'lmaydi
+        try:
+            save_message(new_msg)
+            delivered = True
+        except Exception:
+            delivered = False
+
+    if not delivered:
+        # Frontend bu holatda Telegram'ni tayyor matn bilan ochadi
+        return jsonify({'success': False}), 503
 
     return jsonify({
         'success': True,
-        'message': f"Tashakkur, {name}! Xabaringiz qabul qilindi. Muhammadyusuf tez orada (+998 50 053-48-12) siz bilan bog'lanadi."
+        'message': f"Tashakkur, {name}! Xabaringiz qabul qilindi."
     })
 
 @app.route('/messages')
 def view_messages():
-    messages = load_messages()
-    return render_template('messages.html', messages=messages, data=PORTFOLIO_DATA)
+    # Murojaatlar (ism, telefon) ochiq sahifada ko'rinmasligi kerak
+    abort(404)
 
 if __name__ == '__main__':
     print("Muhammadyusuf Mahmudov Portfolio Server ishga tushmoqda...")
