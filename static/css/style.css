@@ -664,6 +664,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .plan-price { margin-top: 24px; font-size: clamp(30px, 4.4vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
 .plan-note { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .plan .check-list { margin: 24px 0 28px; }
+.plan .check-list b { display: block; color: var(--ink); font-weight: 600; }
 .plan .btn { margin-top: auto; width: 100%; }
 .plan-main { border-color: var(--accent); }
 .plan-terms { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 20px; }
@@ -672,4 +673,4 @@ ul { margin: 0; padding: 0; list-style: none; }
 .plan-terms b { display: block; font-weight: 600; }
 .plan-terms span { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
 .plan-pay { margin-top: 24px; font-size: 14px; color: var(--muted); }
-@media (min-width: 900px) { .plans { grid-template-columns: 1fr 1fr; } .plan-terms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+@media (min-width: 900px) { .plans { grid-template-columns: 1fr 1fr; align-items: start; } .plan-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
