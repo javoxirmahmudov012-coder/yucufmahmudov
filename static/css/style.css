@@ -654,3 +654,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* hero <picture> o'rami layoutga ta'sir qilmasin */
 .photo-frame picture { display: contents; }
 
+/* Konsultatsiya */
+.plans { display: grid; gap: 16px; }
+.plan { display: flex; flex-direction: column; }
+.plan-top { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.plan-top h3 { font-size: 24px; }
+.plan-badge { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+.plan-sub { margin-top: 8px; color: var(--ink-2); }
+.plan-price { margin-top: 24px; font-size: clamp(30px, 4.4vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.plan-note { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.plan .check-list { margin: 24px 0 28px; }
+.plan .btn { margin-top: auto; width: 100%; }
+.plan-main { border-color: var(--accent); }
+.plan-terms { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 20px; }
+.plan-terms li { display: flex; gap: 12px; align-items: flex-start; }
+.plan-terms i { font-size: 22px; line-height: 1.2; color: var(--accent); }
+.plan-terms b { display: block; font-weight: 600; }
+.plan-terms span { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+.plan-pay { margin-top: 24px; font-size: 14px; color: var(--muted); }
+@media (min-width: 900px) { .plans { grid-template-columns: 1fr 1fr; } .plan-terms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }

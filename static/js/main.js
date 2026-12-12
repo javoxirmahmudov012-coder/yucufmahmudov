@@ -131,6 +131,14 @@
     document.addEventListener("pointerleave", function () { glow.classList.remove("on"); });
   }
 
+  /* ---------- Konsultatsiya: tayyor Telegram xabari ---------- */
+  function updateBooking() {
+    $$("[data-book]").forEach(function (a) {
+      a.href = "https://t.me/muhammadyucufmm?text=" + encodeURIComponent(I18N.t(a.getAttribute("data-book")));
+    });
+  }
+  if (I18N) { updateBooking(); document.addEventListener("langchange", updateBooking); }
+
   /* ---------- Bog'lanish formasi ---------- */
   var form = $("#contactForm");
   if (form) {
